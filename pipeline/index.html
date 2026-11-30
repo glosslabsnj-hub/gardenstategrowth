@@ -257,18 +257,45 @@ details.in > div{display:grid;gap:8px;padding-bottom:8px}
 .brow .amt{text-align:right;font-weight:750;white-space:nowrap}.brow .amt small{display:block;color:var(--muted);font-weight:500;font-size:12px}
 .brow.me{border-color:var(--accent)}
 .whoami{font-size:13px;color:var(--muted)}
+.calc{display:grid;gap:10px}
+.calc label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.calc label b{color:var(--ink);font-size:15px}
+.calc .lr{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.calc input[type=range]{padding:0;min-height:32px;border:0;background:transparent;accent-color:var(--accent)}
+.calc-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.calc-out div{background:var(--sunk);border-radius:12px;padding:10px;display:grid;gap:2px}
+.calc-out b{font-family:var(--f-display);font-size:19px;white-space:nowrap}
+.calc-out span{font-size:12px;color:var(--muted)}
+@media (max-width:420px){.calc-out{grid-template-columns:1fr}.calc-out div{grid-template-columns:1fr auto;align-items:baseline}}
+.daily-big{font-family:var(--f-display);font-weight:800;font-size:34px;line-height:1}
+.daily-sub{font-size:13px;color:var(--muted)}
+.mix{display:flex;gap:6px;flex-wrap:wrap}
+.mix span{font-size:12.5px;font-weight:600;background:var(--sunk);border-radius:8px;padding:3px 8px;white-space:nowrap}
+.gap{font-size:13px;color:var(--st-rep);background:var(--st-rep-bg);border-radius:10px;padding:8px 10px}
+.reqrow{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;font-size:14px}
+table.match{width:100%;border-collapse:collapse;font-size:14px}table.match td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}table.match td:first-child{color:var(--muted);width:44%}
 </style></head><body>
 
 <div class="wrap">
   <header class="top">
     <div class="brand"><h1>NJ Growth Pipeline</h1><span class="date" id="today-date"></span></div>
     <div class="whoami hide" id="whoami"></div>
-    <div class="goal" aria-label="Goal for this month">
+    <div class="goal" aria-label="Deposits collected">
       <div class="goal-row">
-        <div><div class="eyebrow">Deposits this month</div><div class="goal-big" id="g-deals">0 <small>of 3</small></div></div>
-        <div class="goal-money" id="g-money"><b>$0</b> of $10,500 upfront<br><b>$0</b> of $2,250 a month</div>
+        <div><div class="eyebrow" id="g-label">Deposits collected</div><div class="goal-big" id="g-deals">$0</div></div>
+        <div class="goal-money" id="g-money"></div>
       </div>
-      <div class="segs" id="g-segs"><i></i><i></i><i></i></div>
+      <details class="in" id="calc"><summary>Do the math: what could this become?</summary><div class="calc">
+        <label for="c-n"><span class="lr"><span>Clients</span><b id="c-n-v">10</b></span><input type="range" id="c-n" min="1" max="100" step="1" value="10"></label>
+        <label for="c-up"><span class="lr"><span>Average paid upfront per client</span><b id="c-up-v">$2,500</b></span><input type="range" id="c-up" min="500" max="50000" step="250" value="2500"></label>
+        <label for="c-mo"><span class="lr"><span>Average monthly per client</span><b id="c-mo-v">$500</b></span><input type="range" id="c-mo" min="0" max="5000" step="50" value="500"></label>
+        <div class="calc-out">
+          <div><b id="c-o-up">$25,000</b><span>upfront</span></div>
+          <div><b id="c-o-mo">$5,000</b><span>every month</span></div>
+          <div><b id="c-o-yr">$85,000</b><span>first 12 months</span></div>
+        </div>
+        <div class="why" id="c-note"></div>
+      </div></details>
     </div>
   </header>
   <div class="banner hide" id="banner"></div>
@@ -276,15 +303,18 @@ details.in > div{display:grid;gap:8px;padding-bottom:8px}
   <main>
     <section class="view" id="v-today" aria-label="Today">
       <div class="daily">
-        <div class="daily-top"><span class="eyebrow">New messages sent today</span><span><b id="d-sent">0</b> <span class="muted">of 10</span></span></div>
-        <div class="dots" id="d-dots"></div>
+        <div class="daily-top"><span class="eyebrow">Contacts made today</span><span class="daily-sub" id="d-week"></span></div>
+        <div class="daily-big" id="d-sent">0</div>
+        <div class="mix" id="d-mix"></div>
+        <div class="daily-sub" id="d-sub">Every call, text, DM and email you tap on a business counts here.</div>
       </div>
+      <div id="lowleads"></div>
       <div class="counts" id="counts"></div>
       <div class="sec-h" id="due-h"><h2>Due now</h2><span id="due-n"></span></div>
       <div class="list" id="due-list"><div class="empty">Loading your businesses…</div></div>
       <div class="sec-h" id="soon-h"><h2>Coming up</h2><span>next 3 days</span></div>
       <div class="list" id="soon-list"></div>
-      <div class="sec-h"><h2>Next to message</h2><span>A list first</span></div>
+      <div class="sec-h"><h2>Next to contact</h2><span>best fit first</span></div>
       <div class="list" id="new-list"></div>
     </section>
 
@@ -295,6 +325,7 @@ details.in > div{display:grid;gap:8px;padding-bottom:8px}
       <div class="chips" id="quick-chips"></div>
       <div class="chips hide" id="rep-chips"></div>
       <button class="btn soft" data-act="add-open"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg> Add a business</button>
+      <button class="btn" data-act="more-open"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></svg> Get more leads</button>
       <div class="list" id="lead-list"></div>
     </section>
 
@@ -317,65 +348,161 @@ details.in > div{display:grid;gap:8px;padding-bottom:8px}
         <button class="btn quiet sm" data-act="signout" style="justify-self:start">Lock this device</button>
       </div>
       <div class="card">
-        <h3>The four steps to a deposit</h3>
+        <h3>What you sell, in one breath</h3>
+        <div class="script" id="pb-0">I find where your business is losing time and money, then build and run the system that fixes it. More money, more time.</div>
+        <button class="btn sm" data-copy-el="pb-0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> Copy</button>
         <ol class="steps">
-          <li><div><b>Message.</b> One specific problem from their site, then "Can I send you what I found?" No link, no price.</div></li>
-          <li><div><b>Snapshot.</b> When they say yes, mark them Replied and tell Claude the business name. You get a 1-page snapshot within the hour.</div></li>
-          <li><div><b>15-minute call.</b> Phone, not Zoom. Offer two times: "tomorrow at 11 or 2?"</div></li>
-          <li><div><b>Payment link before you hang up.</b> Stripe or Square. Full amount or 50% before any work starts.</div></li>
+          <li><div><b>Free audit.</b> One page: where they're losing customers and time. It earns you the right to pitch.</div></li>
+          <li><div><b>Written plan.</b> Fixed price and a launch date. Never promise anything before it's scoped.</div></li>
+          <li><div><b>Build.</b> Core system live within 14 days of them approving the plan, or the first month is free.</div></li>
+          <li><div><b>Run it.</b> Monthly fee starts at launch. One-page report every month.</div></li>
         </ol>
       </div>
-      <details class="pb" open><summary>Rules that keep you from looking like a scam</summary><div>
+      <details class="pb" open><summary>Your day</summary><div>
         <ul class="rules">
-          <li>No links in the first message.</li>
-          <li>No price until the call.</li>
-          <li>Never say AI, automation, funnel, SEO or CRM. Say "bring back customers," "fill your schedule," "sign more estimates."</li>
-          <li>Never claim clients or results you don't have. Say: "I'm only taking on 3 NJ businesses this month."</li>
+          <li><b>9:00</b> Open Today. Work "Due now" first, then "Next to contact" (best fit first).</li>
+          <li><b>9:30 to 11:30</b> Calls. Contractors pick up before 8:30 AM and after 4 PM. Med spas and dispensaries from 10 AM.</li>
+          <li><b>11:30 to 12:30</b> Texts and DMs. Texts by hand, one at a time, Monday to Thursday, 10 AM to 4 PM.</li>
+          <li><b>1:00 to 3:00</b> Walk-ins and meetings. <b>3:00 to 4:00</b> Follow-ups.</li>
+          <li>Tap every contact on the business card (Called, Texted, Facebook message…). That's what the "Contacts made today" number counts. If you didn't tap it, it didn't happen.</li>
           <li>Reply within 10 minutes when someone answers. A lead that waits a day goes cold.</li>
-          <li>Business channels only. Never text an owner's personal cell.</li>
         </ul>
       </div></details>
-      <details class="pb"><summary>Follow-up scripts</summary><div>
-        <div class="eyebrow">Day 3 · same channel</div>
-        <div class="script" id="pb-1">Hi [Name], bumping this in case it got buried. Happy to send the breakdown, no strings.</div>
-        <button class="btn sm" data-copy-el="pb-1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> Copy</button>
-        <div class="eyebrow">Day 7 · call the business</div>
-        <div class="script" id="pb-2">Hi, this is [you]. I sent [Name] a note about the website. Is [Name] in?
-
-If not: "No problem. What's the best way to reach them, email or Instagram?"</div>
-        <button class="btn sm" data-copy-el="pb-2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> Copy</button>
-        <div class="eyebrow">Day 14 · last message, then stop</div>
-        <div class="script" id="pb-3">Hi [Name], I'll stop bugging you. If bringing back past customers becomes a priority, I'm here.</div>
-        <button class="btn sm" data-copy-el="pb-3"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> Copy</button>
+      <details class="pb"><summary>Read the card before you dial</summary><div>
+        <ul class="rules">
+          <li><b>Why now</b> (green box): the reason this business needs you today. Open with it.</li>
+          <li><b>Fit score:</b> A = call first, B = solid, C = cold. Sort your list by it.</li>
+          <li><b>Reach them:</b> every number is tagged Textable, Unknown or Do not text. Unknown means call first.</li>
+          <li><b>Path to the owner:</b> the best route, backups, the best time, and the front-desk script.</li>
+          <li><b>Call game plan:</b> the opener, the questions, what to pitch for each answer, pushback, close and voicemail.</li>
+          <li>Read the owner's name out loud once before you dial.</li>
+        </ul>
       </div></details>
-      <details class="pb"><summary>The 15-minute call</summary><div>
+      <details class="pb"><summary>Openers</summary><div>
+        <div class="eyebrow">Cold call (one breath)</div>
+        <div class="script" id="pb-1">Hi, is this [Name]? This is [you] with Garden State Growth. I find where [trade] owners are losing time and money, then build the system that fixes it. I was looking at [Business] and had an idea. Did I catch you at a bad time?</div>
+        <button class="btn sm" data-copy-el="pb-1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> Copy</button>
+        <div class="eyebrow">They're hiring office help</div>
+        <div class="script" id="pb-2">Hi [Name], it's [you] with Garden State Growth. I saw you're hiring for the office. Before that person starts, I can set up a system that answers every inquiry, follows up on quotes and handles scheduling on its own. Want a free one-page audit?</div>
+        <button class="btn sm" data-copy-el="pb-2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> Copy</button>
+        <div class="eyebrow">Contractor who posted a card in a Facebook group (text, after 10 AM)</div>
+        <div class="script" id="pb-3">Hey [Name], it's [you]. Saw your card on that post in [group]. Your work looks solid. Honest question: when 30 contractors drop their number in one thread, how do you make sure the homeowner picks you?</div>
+        <button class="btn sm" data-copy-el="pb-3"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> Copy</button>
+        <div class="eyebrow">Facebook or Instagram DM</div>
+        <div class="script" id="pb-4">Hi [Name], I'm [you] with Garden State Growth Co. I build custom systems for [trade]: more customers, less busywork for the owner. I had a couple of ideas for [Business]. Would a free one-page audit be useful? No cost, no pressure.</div>
+        <button class="btn sm" data-copy-el="pb-4"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> Copy</button>
+        <div class="eyebrow">Walk-in</div>
+        <div class="script" id="pb-5">Hi, is the owner around? I'm [you], local. I help businesses like yours get more repeat customers and less admin work. I'd love to do a free audit for you this week. Can I leave my info?</div>
+        <button class="btn sm" data-copy-el="pb-5"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> Copy</button>
+        <div class="eyebrow">If they ask "what do you do?"</div>
+        <div class="script" id="pb-6">I build custom systems for owners. Sometimes that's more leads, sometimes it's follow-up, sometimes it's automating the office work that eats your nights. I figure out which one is costing you the most.</div>
+        <button class="btn sm" data-copy-el="pb-6"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> Copy</button>
+      </div></details>
+      <details class="pb"><summary>Getting past the front desk</summary><div>
+        <ul class="rules">
+          <li>Ask for the owner by first name, like you expect to be put through. Don't pitch the front desk.</li>
+          <li>Get their name: "Thanks, who am I speaking with?" Save it on the card. Next time: "Hi Maria, it's [you] again."</li>
+          <li><b>"What's it regarding?"</b> "I put together a couple of ideas for [Business] on bringing in more customers. It's a two-minute conversation and it's really for [Name]. When's the best time to catch them?"</li>
+          <li><b>"Just send an email."</b> "Happy to. What's the best email to get it straight to [Name]?" That's how you get the owner's direct email.</li>
+          <li><b>"Not interested."</b> "Totally fair. Could I leave my name and number with one line for [Name]?" Then follow up by email or DM.</li>
+          <li>If they offer the owner's cell, take it and call. Only text it if the owner says texting is fine.</li>
+          <li>Never pretend to be a customer, a friend, or returning a call.</li>
+        </ul>
+      </div></details>
+      <details class="pb"><summary>Find the pain: six questions</summary><div>
         <ol class="steps">
-          <li><div>"What did you think of the snapshot?" Then stop talking.</div></li>
-          <li><div>Ask three things: about how many customers a month, what an average sale is worth, what they've already tried.</div></li>
-          <li><div>"Here's what I'd do." Three results, no tech talk.</div></li>
-          <li><div>Two options: the full setup, or the $1,500 pilot.</div></li>
-          <li><div>"If you want to start, I'll text you the payment link and a 1-page agreement now, and we kick off Monday." Then stay quiet.</div></li>
+          <li><div>"Where do most of your new customers come from right now? Is it enough?"</div></li>
+          <li><div>"When someone reaches out and you're busy, what happens?"</div></li>
+          <li><div>"When you send a quote and they go quiet, what happens next?"</div></li>
+          <li><div>"What do you do every week that you wish you never had to touch again?"</div></li>
+          <li><div>"How do past customers hear from you after the job?"</div></li>
+          <li><div>"If you got 10 hours a week back, what would you do with them?"</div></li>
         </ol>
+        <div class="why">Ask, then stop talking. Write their exact words in Notes. Pick the ONE problem worth the most money.</div>
+      </div></details>
+      <details class="pb"><summary>Match what they say to what you build</summary><div>
+        <table class="match">
+          <tr><td>"Word of mouth, whatever comes in"</td><td><b>Leads:</b> website and Google profile that convert, reviews, win-back campaigns. Ads later.</td></tr>
+          <tr><td>"I call back when I can"</td><td><b>Follow-up:</b> instant replies, quote follow-up, booking link.</td></tr>
+          <tr><td>"Nothing, I hope they come back"</td><td><b>Past customers:</b> win-back, referral, rebooking and maintenance reminders.</td></tr>
+          <tr><td>"Scheduling, invoices, texting customers at night"</td><td><b>Automation:</b> confirmations, reminders, job updates, intake forms, invoicing.</td></tr>
+          <tr><td>"It's all in my head"</td><td><b>Custom build:</b> connect their tools into one system with a simple dashboard.</td></tr>
+        </table>
+      </div></details>
+      <details class="pb"><summary>The pitch and the close</summary><div>
+        <div class="script" id="pb-7">So the biggest thing costing you is [their words]. Here's what I'd build: [the matching system]. It's custom to how you work, built around the tools you already use, and the core is live in about 14 days. One extra [job/client] a month usually covers it, and you get a one-page report every month showing what it's doing.</div>
+        <button class="btn sm" data-copy-el="pb-7"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> Copy</button>
+        <ul class="rules">
+          <li>Then stop talking.</li>
+          <li>Close with two options, never yes or no: "Want to start with the full system or the pilot?"</li>
+          <li>Book the next step before you hang up: "Thursday at 11 or Friday at 2?"</li>
+          <li>"Not on the phone" → offer two meeting times.</li>
+        </ul>
+      </div></details>
+      <details class="pb"><summary>Pricing</summary><div>
+        <ul class="rules">
+          <li>Every deal is custom, from $1,000 to $50,000. Use <b>Price this deal</b> on the business card: tick what they need, set how complex it is, and it gives you three options.</li>
+          <li>Always show three: the $1,500 30-day pilot (credited toward the setup), the recommended system, and the full build.</li>
+          <li>Value check: on their own numbers, the first year should return at least 3 times what it costs. If not, trim it or lead with the pilot.</li>
+          <li>Setup can be split: half now, half at launch. Three-month minimum, then month to month with 30 days' notice. Monthly starts at launch.</li>
+          <li>Ads: $2,000 setup, then 15% of their ad spend or $750 a month, whichever is higher. Their spend goes straight to Google or Meta.</li>
+          <li>Dispensaries pay by check or bank transfer, never a card link.</li>
+        </ul>
       </div></details>
       <details class="pb"><summary>When they push back</summary><div>
-        <div class="obj"><b>"It's too expensive."</b><span>"Totally fair. Most people start with the $1,500 pilot. If it doesn't pay for itself, you stop there."</span></div>
-        <div class="obj"><b>"Just send me some info."</b><span>"Sure. What matters more right now, new customers or getting old ones back? I'll send the part that fits."</span></div>
-        <div class="obj"><b>"Is this legit? Who are you?"</b><span>"Fair question. I'm [you], based in NJ. I work with a few local businesses at a time. Happy to jump on a quick call so you can hear me out."</span></div>
-        <div class="obj"><b>"We already have a marketing person."</b><span>"Good. This works alongside them. I handle the follow-up that usually falls through the cracks."</span></div>
-        <div class="obj"><b>"Not right now."</b><span>"No problem. When's a better time? I'll put it on my calendar and check back then."</span></div>
+        <div class="obj"><b>"How much is it?"</b><span>"Depends what we build. Most owners start with a 30-day pilot at $1,500, credited toward the full setup. The free audit tells us which fits."</span></div>
+        <div class="obj"><b>"It's too expensive."</b><span>"I get it. What's one average job worth to you? So one extra job a month covers it. Want to start with the pilot instead?"</span></div>
+        <div class="obj"><b>"I already get enough work."</b><span>"Good, then this is about keeping more of it and getting your time back. What eats most of your week outside the actual work?"</span></div>
+        <div class="obj"><b>"I already have software for that."</b><span>"Perfect, I build around what you have. Most owners pay for tools nobody has time to set up. I set it up and run it."</span></div>
+        <div class="obj"><b>"I got burned by an agency."</b><span>"That's common. That's why you get a written plan with a fixed price and a launch date, and you own everything I build."</span></div>
+        <div class="obj"><b>"Send me some info."</b><span>"Happy to. So it's useful, what's the one thing you'd fix first? I'll build the free audit around that."</span></div>
+        <div class="obj"><b>"Let me think about it."</b><span>"Totally fair. What part are you unsure about? I'd rather fix that now than have you guess."</span></div>
+        <div class="obj"><b>"Is this legit? Who are you?"</b><span>"Fair question. I'm [you], based in New Jersey. Everything is in a written plan before you pay anything. Happy to hop on a quick call so you can hear me out."</span></div>
       </div></details>
-      <details class="pb"><summary>Best way to reach each type of business</summary><div>
+      <details class="pb"><summary>Follow-up when they go quiet</summary><div>
+        <div class="eyebrow">Day 3 · same channel</div>
+        <div class="script" id="pb-8">Hi [Name], bumping this in case it got buried. Happy to send the free audit, no strings.</div>
+        <button class="btn sm" data-copy-el="pb-8"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> Copy</button>
+        <div class="eyebrow">Day 7 · call the business</div>
+        <div class="script" id="pb-9">Hi, this is [you]. I sent [Name] a note about [Business]. Is [Name] in?
+
+If not: "No problem. What's the best way to reach them, email or Instagram?"</div>
+        <button class="btn sm" data-copy-el="pb-9"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> Copy</button>
+        <div class="eyebrow">Day 14 · last message, then stop</div>
+        <div class="script" id="pb-10">Hi [Name], I'll stop bugging you. If getting more customers or more time back becomes a priority, I'm here.</div>
+        <button class="btn sm" data-copy-el="pb-10"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> Copy</button>
+        <div class="why">The app sets these dates for you. After the last one the business moves to "No response". Try again in about 60 days with a new angle.</div>
+      </div></details>
+      <details class="pb"><summary>Rules that protect you</summary><div>
         <ul class="rules">
-          <li><b>Med spas:</b> Instagram DM. The owner usually runs the account.</li>
-          <li><b>Dispensaries:</b> Instagram DM, and call the store asking for the owner by name.</li>
-          <li><b>Contractors:</b> call the office first, then email. They answer the phone, not DMs.</li>
+          <li>Never guarantee revenue, leads or Google rankings. Guarantee the work and the dates you control.</li>
+          <li>Never claim clients, results or testimonials you don't have.</li>
+          <li>Text only numbers the business published itself. By hand, one at a time, Monday to Thursday, 10 AM to 4 PM. No blasts.</li>
+          <li>Never dig up an owner's personal cell. Get it from the owner or the front desk.</li>
+          <li>Lead with their dollar problem, not the tool. Never open with missed calls.</li>
+          <li>Never argue with an owner. Agree, then redirect.</li>
+          <li>Dispensaries: 21+ only, opt-in only, no health claims, compliant texting platform.</li>
+          <li>Med spas: medical decisions stay with their licensed team. You handle front-of-house.</li>
+          <li>Don't pitch the nearby competitors of a deal that's deciding.</li>
         </ul>
       </div></details>
-      <details class="pb"><summary>How Claude works this list with you</summary><div>
+      <details class="pb"><summary>After they say yes</summary><div>
+        <ol class="steps">
+          <li><div>Send the service agreement and the payment link (check or bank transfer for dispensaries) the same day.</div></li>
+          <li><div>Tap "Deposit paid" on their card and enter the amounts. It shows up in Deposits collected and on the scoreboard.</div></li>
+          <li><div>Tell Claude: "[Business] signed, [package], [start date]." Claude drafts the kickoff plan.</div></li>
+          <li><div>Start texting registration that day (it takes 1 to 3 weeks) and collect their logins.</div></li>
+          <li><div>Set a launch date you can hit and put it in the written plan.</div></li>
+        </ol>
+      </div></details>
+      <details class="pb"><summary>More leads, and how Claude works this list with you</summary><div>
         <ul class="rules">
-          <li>Claude can read and update this tracker. Anything you mark here, Claude sees.</li>
-          <li>When someone replies, mark them Replied, paste their message into Notes, and tell Claude the business name. Claude puts the snapshot link and your next message in their card.</li>
-          <li>On any business, paste what they said and tap "Draft it in Claude." Claude opens with everything filled in.</li>
+          <li><b>Get more leads</b> (Leads tab): pick the kind, the area and how many. Claude finds businesses with a real reason to buy now, researches each one fully and adds them to your list. Requests are picked up every morning.</li>
+          <li>When your fresh list drops under 10, the app tells you and Claude tops it up.</li>
+          <li><b>Add a business</b> yourself any time. It shows "Research pending" until Claude fills it in.</li>
+          <li>A business can only be on one person's list. If someone already has it, the app won't let you add it.</li>
+          <li>Claude sees everything you tap. When someone replies, tap "They replied", paste what they said, and tap "Draft it in Claude".</li>
+          <li>After a call, add one line in Notes: who you spoke to and the pain they mentioned. Claude uses it for the audit.</li>
         </ul>
       </div></details>
     </section>
@@ -417,6 +544,24 @@ If not: "No problem. What's the best way to reach them, email or Instagram?"</di
       <label class="f" for="a-message">First message<textarea id="a-message"></textarea></label>
       <button class="btn primary" type="submit">Add business</button>
     </form>
+  </div>
+</div>
+<div class="sheet hide" id="moresheet" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="sheet-in">
+    <div class="sheet-bar"><button class="btn quiet sm" data-act="more-close" aria-label="Back">‹ Back</button><h2 id="m-title">Get more leads</h2></div>
+    <form id="moreform" class="card" novalidate>
+      <div class="why">Claude looks for businesses with a real reason to buy now: hiring office or front-desk help, a broken or missing website, paying for ads, slow-reply reviews. Each one gets the full research before it lands on your list: owner, phones, socials, path to the owner, messages, call plan and a fit score. Businesses already on anyone's list are skipped.</div>
+      <div class="grid2">
+        <label class="f" for="m-kind">What kind of business<select id="m-kind"><option value="mix">Best mix (whatever shows a buying signal)</option><option value="contractor">Contractors and home services</option><option value="medspa">Med spas and salons</option><option value="dispensary">Dispensaries</option><option value="other">Other (type it below)</option></select></label>
+        <label class="f" for="m-count">How many<select id="m-count"><option>10</option><option>20</option><option>30</option></select></label>
+      </div>
+      <label class="f" for="m-trade">Specific trade (optional)<input id="m-trade" placeholder="e.g. roofers, dentists, auto shops" autocomplete="off"></label>
+      <label class="f" for="m-area">Where<input id="m-area" value="New Jersey" autocomplete="off"></label>
+      <label class="f" for="m-notes">Anything else (optional)<textarea id="m-notes" placeholder="e.g. only ones hiring office help, or within 30 minutes of Trenton"></textarea></label>
+      <button class="btn primary" type="submit">Request these leads</button>
+      <div class="why">Requests are picked up every morning before 6 AM. Need them now? Tell Claude "find leads".</div>
+    </form>
+    <div class="card"><h3>Your requests</h3><div id="req-list"><p class="muted" style="margin:0">None yet.</p></div></div>
   </div>
 </div>
 <div class="sheet hide" id="gate" role="dialog" aria-modal="true" aria-labelledby="g-title" style="z-index:70">
@@ -503,11 +648,11 @@ function channel(L){
   return 'Call the business and ask for the owner, or use the contact form on their website.';
 }
 function callScript(L){
-  return `1. "What did you think of the snapshot?" Then stop talking.
-2. Ask: about how many customers a month? What's an average sale worth? What have you tried?
-3. "Here's what I'd do": three results, no tech talk.
-4. Two options: ${L.pkg || '$3,500 + $750/mo'}, or the $1,500 pilot.
-5. "If you want to start, I'll text you the payment link and a 1-page agreement now, and we kick off Monday." Then stay quiet.`;
+  return `1. "What did you think of the audit?" Then stop talking.
+2. Find the pain: where do new customers come from, what happens when you're busy, what happens when a quote goes quiet, what eats your week?
+3. Pitch the ONE biggest problem in their words. Results, not tools.
+4. Three options from the price calculator on this card: pilot, recommended, full build.
+5. "If you want to start, I'll send the agreement and payment link now, and we kick off Monday." Then stay quiet.`;
 }
 function nextAction(L){
   const g = L.greet || 'there', who = L.greet || 'the owner', me = myName();
@@ -518,7 +663,7 @@ function nextAction(L){
       if(t === 2) return {title:'Day 7: call the business', how: L.phone ? `Call ${L.phone} and ask for ${who} by name.` : 'No phone listed. Send one more short message instead.', script:`Hi, this is ${me}. I sent ${who} a note about ${L.business}'s website. Is ${who} in?\n\nIf not: "No problem. What's the best way to reach them, email or Instagram?"`};
       return {title:'Day 14: send the last message', how:'Then stop. This one often gets a reply when nothing else did.', script:`Hi ${g}, I'll stop bugging you. If ${OUTCOME[L.niche] || 'growing the business'} becomes a priority, I'm here.`};
     case 'replied':
-      return {title:'Send their snapshot and book the call', how: L.snapshotUrl ? 'Their snapshot is ready. Send this message.' : 'Tell Claude the business name. Claude builds the snapshot and puts the link in this card.', script:`Here it is: ${safeUrl(L.snapshotUrl) || '[snapshot link]'}. Short version: ${trimDot(L.angle)}. I can walk you through how I'd fix it in 15 minutes. Is tomorrow at 11 or 2 better?`};
+      return {title:'Send their free audit and book the call', how: L.snapshotUrl ? 'Their audit is ready. Send this message.' : 'Tell Claude the business name. Claude builds the one-page audit and puts the link in this card.', script:`Here it is: ${safeUrl(L.snapshotUrl) || '[audit link]'}. Short version: ${trimDot(L.angle)}. I can walk you through how I'd fix it in 15 minutes. Is tomorrow at 11 or 2 better?`};
     case 'call':
       return {title: L.callTime ? `Call ${L.nextDate ? dueLabel(L.nextDate).toLowerCase() + ' ' : ''}at ${L.callTime}` : 'Take the 15-minute call', how:'Phone, not Zoom. Five steps:', script: callScript(L)};
     case 'proposal':
@@ -530,7 +675,7 @@ function nextAction(L){
     case 'lost':
       return {title:'Not interested', how:"Leave it. Don't message again.", script:''};
     default:
-      return {title:'Send the first message', how: channel(L), script: L.message || ''};
+      return {title:'Make first contact', how: L.ownerPath && L.ownerPath.best ? L.ownerPath.best : channel(L), script: L.message || ''};
   }
 }
 function followLabel(L){
@@ -540,11 +685,26 @@ function followLabel(L){
 
 /* ---------- derived numbers ---------- */
 const all = () => [...leads.values()];
-function sentToday(){
-  const d = today(); let n = 0;
-  for(const L of leads.values()) for(const x of (L.log||[])) if(x.k === 'first' && x.d === d) n++;
-  return n;
+const mine = L => !ME || (L.rep || OWNER) === ME.id;
+const CAT = [['Called','Calls'],['Left voicemail','Voicemails'],['Texted','Texts'],['Facebook message','Facebook'],['Instagram DM','Instagram'],['Emailed','Emails'],['Walked in','Walk-ins']];
+function contactStats(){
+  const d = today(), wk = (() => { const x = new Date(); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return ymd(x) })();
+  let n = 0, week = 0; const biz = new Set(), mix = {};
+  for(const L of leads.values()){
+    if(!mine(L)) continue;
+    for(const x of (L.log||[])){
+      if(x.k !== 'first' && x.k !== 'touch') continue;
+      if(x.d >= wk && x.d <= d) week++;
+      if(x.d !== d) continue;
+      n++; biz.add(L.id);
+      const c = CAT.find(([p]) => String(x.t||'').startsWith(p));
+      const key = c ? c[1] : /^Called/.test(x.t||'') ? 'Calls' : 'Messages';
+      mix[key] = (mix[key]||0) + 1;
+    }
+  }
+  return {n, week, biz: biz.size, mix};
 }
+const sentToday = () => contactStats().n;
 const isDue = L => ACTIVE.has(L.status) && L.nextDate && dayDiff(L.nextDate) <= 0;
 const byPri = (a,b) => ((a.priority === 'Warm') ? -1 : 0) - ((b.priority === 'Warm') ? -1 : 0) || (Number(b.score)||0) - (Number(a.score)||0) || (PRI[a.priority] ?? 9) - (PRI[b.priority] ?? 9) || (a.order ?? 0) - (b.order ?? 0);
 
@@ -562,7 +722,7 @@ function rowHTML(L, mode){
     <span class="pri p-${esc(bcls)}" title="${L.score ? 'Fit score ' + esc(L.score) + '/100' : ''}">${esc(badge)}</span>
     <span class="rmain"><span class="rname">${esc(L.business)}</span><span class="rsub"><i class="dot ${n.c}"></i><span>${sub}</span></span>
       ${L.signal && mode !== 'task' ? `<span class="sig">Why now: ${esc(String(L.signal).split(' (')[0])}</span>` : ''}
-      <span class="chs">${chanMini(L)}${rc}</span></span>
+      <span class="chs">${chanMini(L)}${L.needsResearch ? '<span class="cm" style="color:var(--st-rep);border-color:var(--st-rep)">Research pending</span>' : ''}${rc}</span></span>
     <span class="rside"><span class="pill st-${st.c}">${st.l}</span>${due}</span>
   </button>`;
 }
@@ -570,14 +730,32 @@ function renderGoal(){
   const won = all().filter(L => L.status === 'won');
   const up = won.reduce((s,L) => s + (Number(L.dealUpfront)||0), 0);
   const mo = won.reduce((s,L) => s + (Number(L.dealMonthly)||0), 0);
-  $('#g-deals').innerHTML = `${won.length} <small>of ${GOAL.deals}</small>`;
-  $('#g-money').innerHTML = `<b>${money(up)}</b> of ${money(GOAL.upfront)} upfront<br><b>${money(mo)}</b> of ${money(GOAL.monthly)} a month`;
-  $('#g-segs').innerHTML = Array.from({length: Math.max(GOAL.deals, won.length)}, (_,i) => `<i class="${i < won.length ? 'on' : ''}"></i>`).join('');
+  const month = today().slice(0,7);
+  const thisMo = won.filter(L => (L.log||[]).some(x => /^Deposit paid/.test(x.t||'') && String(x.d).startsWith(month))).reduce((s,L) => s + (Number(L.dealUpfront)||0), 0);
+  const team = ME && ME.role === 'admin' && all().some(L => (L.rep || OWNER) !== OWNER);
+  $('#g-label').textContent = team ? 'Deposits collected, whole team' : 'Deposits collected';
+  $('#g-deals').textContent = money(up);
+  $('#g-money').innerHTML = `<b>${won.length}</b> ${won.length === 1 ? 'client' : 'clients'} signed<br><b>${money(mo)}</b> a month recurring<br><b>${money(thisMo)}</b> collected this month`;
 }
+function calcDraw(){
+  const n = Number($('#c-n').value), up = Number($('#c-up').value), mo = Number($('#c-mo').value);
+  $('#c-n-v').textContent = n; $('#c-up-v').textContent = money(up); $('#c-mo-v').textContent = money(mo);
+  $('#c-o-up').textContent = money(n*up); $('#c-o-mo').textContent = money(n*mo); $('#c-o-yr').textContent = money(n*up + 12*n*mo);
+  $('#c-note').textContent = `${n} ${n === 1 ? 'client' : 'clients'} at ${money(up)} upfront and ${money(mo)} a month. The 12-month number assumes they all start today; signing them through the year lands lower. After year one the monthly keeps paying: ${money(12*n*mo)} a year.`;
+  store.set('calc', JSON.stringify({n, up, mo}));
+}
+(function calcInit(){
+  try{ const c = JSON.parse(store.get('calc','null')); if(c){ $('#c-n').value = c.n; $('#c-up').value = c.up; $('#c-mo').value = c.mo } }catch(e){}
+  ['c-n','c-up','c-mo'].forEach(id => $('#' + id).addEventListener('input', calcDraw));
+  calcDraw();
+})();
 function renderToday(){
-  const s = sentToday();
-  $('#d-sent').textContent = s;
-  $('#d-dots').innerHTML = Array.from({length: GOAL.daily}, (_,i) => `<i class="${i < s ? 'on' : ''}"></i>`).join('');
+  const cs = contactStats();
+  $('#d-sent').textContent = cs.n;
+  $('#d-week').textContent = `${cs.week} this week`;
+  $('#d-mix').innerHTML = Object.entries(cs.mix).sort((a,b) => b[1] - a[1]).map(([k,v]) => `<span>${esc(k)} ${v}</span>`).join('');
+  $('#d-sub').textContent = cs.n ? `${cs.biz} ${cs.biz === 1 ? 'business' : 'businesses'} reached today.` : 'Nothing logged yet today. Every call, text, DM and email you tap on a business counts here.';
+  renderLow();
   const cnt = k => all().filter(L => L.status === k).length;
   $('#counts').innerHTML = [['messaged','Messaged'],['replied','Replied'],['call','Calls'],['proposal','Proposals']]
     .map(([k,l]) => `<button class="count" data-filter-status="${k}"><b>${cnt(k)}</b><span>${l}</span></button>`).join('');
@@ -591,7 +769,7 @@ function renderToday(){
   $('#soon-h').classList.toggle('hide', !soon.length);
   $('#soon-list').innerHTML = soon.map(L => rowHTML(L,'task')).join('');
   const fresh = all().filter(L => L.status === 'new').sort(byPri).slice(0, 10);
-  $('#new-list').innerHTML = fresh.length ? fresh.map(L => rowHTML(L)).join('') : `<div class="empty">Everyone on the list has been messaged. Ask Claude for the next batch of owners.</div>`;
+  $('#new-list').innerHTML = fresh.length ? fresh.map(L => rowHTML(L)).join('') : `<div class="empty">You've contacted everyone on your list. Tap "Get more leads" above.</div>`;
 }
 function renderLeads(){
   const L0 = all();
@@ -765,8 +943,8 @@ function act(name){
       toast(t === 2 ? 'Logged. Call them in 4 days.' : t === 3 ? 'Logged. Last message in 7 days.' : 'Logged. Moved to No response.');
       break; }
     case 'replied':
-      save(id, {status:'replied', lastContact:d, nextDate:d, nextStep:'Send their snapshot and book the call.', log:withLog(L,'They replied')});
-      toast('Nice. Tell Claude the business name to get their snapshot.'); break;
+      save(id, {status:'replied', lastContact:d, nextDate:d, nextStep:'Send their free audit and book the call.', log:withLog(L,'They replied')});
+      toast('Nice. Tell Claude the business name to get their audit.'); break;
     case 'form-call': formOpen = formOpen === 'call' ? '' : 'call'; renderDetail(false); break;
     case 'form-won': formOpen = formOpen === 'won' ? '' : 'won'; renderDetail(false); break;
     case 'call-save': {
@@ -832,7 +1010,7 @@ ${history}
 The owner just wrote:
 """${said}"""
 
-Write ${sender}'s reply. Rules: under 70 words. Plain, friendly, confident. Never say AI, automation, funnel, SEO or CRM. Never invent clients, results or numbers. Mention price only if they asked, and then give both options. If they're interested, offer a 15-minute phone call with two specific times (tomorrow at 11 or 2). If they push back, answer the concern in one sentence and offer the snapshot or the pilot. If they say no, thank them and leave the door open. Return only the message text, no quotes and no sign-off name.`;
+Write ${sender}'s reply. Rules: under 70 words. Plain, friendly, confident. Lead with their problem and the result, not the tool. Never invent clients, results or numbers. Never guarantee revenue or rankings. Mention price only if they asked, and then give both options. If they're interested, offer a 15-minute phone call with two specific times (tomorrow at 11 or 2). If they push back, answer the concern in one sentence and offer the free one-page audit or the $1,500 pilot. If they say no, thank them and leave the door open. Return only the message text, no quotes and no sign-off name.`;
   try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(prompt).catch(() => {}) }catch(e){}
   const w = window.open('https://claude.ai/new?q=' + encodeURIComponent(prompt), '_blank', 'noopener');
   toast(w === null ? 'Copied. Open Claude and paste it.' : 'Opening Claude…');
@@ -860,7 +1038,7 @@ async function loadMe(){
     ME = {id: prof.id, name: prof.name, role: prof.role === 'owner' ? 'admin' : 'rep'};
     store.set('me', prof.name); store.set('meId', prof.id); const m = $('#me'); if(m) m.value = prof.name;
     const w = $('#whoami'); w.textContent = `Signed in as ${ME.name}${ME.role === 'admin' ? ' (owner: sees every list)' : ''}`; w.classList.remove('hide');
-    await loadPeople();
+    await loadPeople(); loadReqs();
   }catch(e){ banner("Can't reach your list right now. Check your connection.") }
 }
 async function loadPeople(){
@@ -911,6 +1089,14 @@ function reachHTML(L){
   if(safeUrl(L.linkedin)) links.push(`<a class="btn sm" href="${esc(safeUrl(L.linkedin))}" target="_blank" rel="noopener">${ic('external-link')} LinkedIn</a>`);
   if(L.email) h += `<div class="line">${ic('mail')}<span class="val">${esc(L.email)}</span><a class="btn sm" href="mailto:${esc(L.email)}">Email</a><button class="btn sm" data-copy-text="${esc(L.email)}">Copy</button></div>`;
   if(L.address) h += `<div class="why">${esc(L.address)}</div>`;
+  const miss = [];
+  if(!L.owner || /not public|not named|unknown|name not|ask for the owner/i.test(L.owner)) miss.push("owner's name");
+  if(!phones.length) miss.push('phone number');
+  if(!L.email) miss.push('email');
+  if(!safeUrl(L.facebook)) miss.push('Facebook page');
+  if(!safeUrl(L.instagram)) miss.push('Instagram');
+  if(L.needsResearch) h += `<div class="gap">Research pending. Claude fills in the owner, phones, socials, path to the owner, messages and call plan on the next research run (every morning), or right away if you tell Claude "research new leads".</div>`;
+  else if(miss.length) h += `<div class="gap">Still missing: ${miss.join(', ')}. Ask for it on the call and save it under Path to the owner.</div>`;
   return `<div class="card"><h3>Reach them</h3>${h}${links.length ? `<div class="btns">${links.join('')}</div>` : ''}</div>`;
 }
 function outreachHTML(L){
@@ -1019,6 +1205,34 @@ async function teamAct(a, uid){
   }catch(e){ toast('Could not do that. Try again.') }
 }
 let confirmRemove = null;
+/* get more leads */
+let REQS = [];
+const KIND = {mix:'best mix', contractor:'contractors', medspa:'med spas', dispensary:'dispensaries', other:'businesses'};
+const reqLabel = r => `${r.count} ${r.trade || KIND[r.kind] || 'businesses'} in ${r.area}`;
+async function loadReqs(){
+  try{
+    const { data, error } = await sb.from('lead_requests').select('*').order('created_at', {ascending:false}).limit(12);
+    if(error) throw error; REQS = data || [];
+  }catch(e){ REQS = [] }
+  const el = $('#req-list');
+  if(el) el.innerHTML = REQS.length ? REQS.map(r => `<div class="reqrow"><div><b>${esc(reqLabel(r))}</b><div class="why">${r.status === 'open' ? 'Waiting · asked ' + esc(shortD(r.created_at.slice(0,10))) : 'Done ' + esc(shortD((r.done_at || r.created_at).slice(0,10))) + (r.result ? ' · ' + esc(r.result) : '')}${ME && ME.role === 'admin' && r.requested_by !== ME.id ? ' · for ' + esc(repName(r.requested_by)) : ''}</div></div>${r.status === 'open' ? `<button class="btn sm" data-act="req-cancel" data-rid="${esc(r.id)}">Cancel</button>` : ''}</div>`).join('') : '<p class="muted" style="margin:0">None yet.</p>';
+  renderLow();
+}
+async function cancelReq(id){
+  const { error } = await sb.from('lead_requests').delete().eq('id', id);
+  toast(error ? 'Could not cancel. Try again.' : 'Request cancelled.'); loadReqs();
+}
+function renderLow(){
+  const el = $('#lowleads'); if(!el || !ME) return;
+  const fresh = all().filter(L => L.status === 'new' && mine(L)).length;
+  const open = REQS.filter(r => r.status === 'open' && r.requested_by === ME.id);
+  const pend = all().filter(L => L.needsResearch && mine(L)).length;
+  let h = '';
+  if(open.length) h += `<div class="banner">Lead request in: ${esc(open.map(reqLabel).join('; '))}. Claude adds them on the next morning run.</div>`;
+  else if(ready && fresh < 10) h += `<div class="banner" style="display:grid;gap:8px"><span>Only <b>${fresh}</b> fresh ${fresh === 1 ? 'business' : 'businesses'} left on your list.</span><button class="btn primary" data-act="more-open">Get more leads</button></div>`;
+  if(pend) h += `<div class="banner">${pend} ${pend === 1 ? 'business is' : 'businesses are'} waiting for research.</div>`;
+  el.innerHTML = h;
+}
 /* pricing */
 const MODS = [
  ['lead','Instant reply to every inquiry (text and email in under a minute)',1500,250,'all'],
@@ -1135,6 +1349,9 @@ document.addEventListener('click', e => {
   if(t.dataset.team){ teamAct(t.dataset.team, t.dataset.uid); return }
   const a = t.dataset.act; if(!a) return;
   if(a === 'undo-ch'){ undoChannel(); return }
+  if(a === 'more-open'){ $('#moresheet').classList.remove('hide'); document.documentElement.classList.add('locked'); $('#moresheet').scrollTop = 0; loadReqs(); return }
+  if(a === 'more-close'){ $('#moresheet').classList.add('hide'); document.documentElement.classList.remove('locked'); return }
+  if(a === 'req-cancel'){ cancelReq(t.dataset.rid); return }
   if(a === 'close'){ closeDetail(); return }
   if(a === 'signout'){ ME = null; store.set('cache',''); store.set('recent','{}'); leads = new Map(); ready = false; closeDetail(); render(); try{ sb.auth.signOut() }catch(e){} showGate(''); return }
   if(a === 'add-open'){ $('#addsheet').classList.remove('hide'); document.documentElement.classList.add('locked'); $('#addsheet').scrollTop = 0; return }
@@ -1159,9 +1376,19 @@ document.addEventListener('change', e => {
   if(el.id === 'd-rep' && el.value !== (L.rep || OWNER)){ save(L.id, {rep: el.value, log: withLog(L, `Moved to ${repName(el.value)}'s list`)}); toast(`Moved to ${repName(el.value)}.`) }
 });
 $('#q').addEventListener('input', e => { q = e.target.value; renderLeads() });
+$('#moreform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = id => $('#m-' + id).value.trim();
+  if(v('kind') === 'other' && !v('trade')){ toast('Type the kind of business.'); $('#m-trade').focus(); return }
+  const { error } = await sb.from('lead_requests').insert({kind:v('kind'), trade:v('trade').slice(0,80), area:(v('area') || 'New Jersey').slice(0,80), count:Number(v('count')) || 10, notes:v('notes').slice(0,500)});
+  if(error){ toast('Could not send the request. Try again.'); return }
+  $('#m-trade').value = ''; $('#m-notes').value = '';
+  toast('Requested. Claude researches and adds them.'); loadReqs();
+});
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){
-    if(!$('#addsheet').classList.contains('hide')){ $('#addsheet').classList.add('hide'); document.documentElement.classList.remove('locked') }
+    if(!$('#moresheet').classList.contains('hide')){ $('#moresheet').classList.add('hide'); document.documentElement.classList.remove('locked') }
+    else if(!$('#addsheet').classList.contains('hide')){ $('#addsheet').classList.add('hide'); document.documentElement.classList.remove('locked') }
     else if(openId) closeDetail();
   }
 });
@@ -1174,7 +1401,7 @@ $('#addform').addEventListener('submit', e => {
   const id = (business.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,36) || 'biz') + '-' + Math.random().toString(36).slice(2,6);
   const doc = {niche:v('niche'), priority:v('priority'), business, town:v('town'), owner:v('owner'), ownerNote:'', greet:v('greet'),
     phone:v('phone'), email:v('email'), website:v('website'), instagram:v('instagram'), facebook:v('facebook'), broken:'', angle:v('angle'),
-    message:v('message'), pkg: v('niche') === 'contractor' ? '$3,500-$7,500 + $750-$1,500/mo' : '$3,500 + $750/mo', source:'',
+    message:v('message'), pkg:'Price it with the calculator on this card', source:'',
     status:'new', touches:0, lastContact:'', nextDate:'', nextStep:'', notes:'', draft:'', how:'', snapshotUrl:'', callTime:'',
     needsResearch:true, channels:{}, log:[{d:today(), t:'Added by ' + myName(), k:'ev'}], dealUpfront:0, dealMonthly:0, order: Date.now()};
   db.collection('leads').doc(id).set(doc).then(() => toast('Added. Claude will research it.')).catch(err => addFailed(id, err));
