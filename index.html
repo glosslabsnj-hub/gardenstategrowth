@@ -639,6 +639,7 @@ footer{background:var(--ink);color:#A7B0BB;font-size:14.5px;padding-block:0 calc
     try {
       const r = await fetch('https://pipeline-4cb4a0.netlify.app/api/inbound', {method:'POST', headers:{'content-type':'application/json'},
         body: JSON.stringify({name:A.name, business:A.biz, phone:A.phone, email:A.email, website:A.site, town:A.town, type:A.type, want:A.want, notes, company_fax:$('#lfFax').value})});
+      if (r.ok) { try { fetch('https://ntfy.sh/', {method:'POST', body: JSON.stringify({topic:'gsgc-leads-2weqy0iec3bg', title:'New lead: ' + (A.type || 'website'), message:(A.town ? A.town + ' · ' : '') + 'Estimated at risk ' + money(est.total) + '/mo. Open your tracker.', priority:4, tags:['moneybag'], click:'https://pipeline-4cb4a0.netlify.app'})}).catch(() => {}) } catch (_) {} }
       return r.ok;
     } catch (_) { return false }
   }
