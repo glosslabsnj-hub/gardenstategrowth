@@ -1520,7 +1520,7 @@ function banner(msg){ const b = $('#banner'); b.textContent = msg || ''; b.class
 const SB_URL = 'https://tvlnricwlsfnicjzwqws.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2bG5yaWN3bHNmbmljanp3cXdzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMjcwMTQsImV4cCI6MjExMTYwMzAxNH0.Cm1WnmzHwj5vM3juAFNnHg1p6Pxb4W3Xbhzxrhiv44k';
 const OWNER = '2e9f92a1-f12a-4bb1-b19b-0bd264274cf9';
-const sb = window.supabase.createClient(SB_URL, SB_KEY, {auth:{persistSession:true, autoRefreshToken:true, storageKey:'njgp-auth'}});
+const sb = window.supabase.createClient(SB_URL, SB_KEY, {auth:{persistSession:true, autoRefreshToken:true, storageKey:'njgp-auth', lock:(name, wait, fn) => fn()}});
 let recent = {t:{}, r:{}, d:{}};
 function keepRecent(){}
 const COLS = 'id,rep,data,updated_at';
@@ -1558,14 +1558,25 @@ function startNet(){
     set: d => sendWhole(id, d),
     delete: () => track(apiReq('DELETE', '/' + encodeURIComponent(id)))
   }) }) };
+  try{ // show the saved copy right away; the live list replaces it when it arrives
+    const cached = JSON.parse(store.get('cache','null'));
+    if(Array.isArray(cached) && cached.length && store.get('meId','')){ leads = merge(cached); ready = true; render() }
+  }catch(e){}
+  connect(0);
+}
+function connect(tries){
+  let answered = false;
+  const dog = setTimeout(() => {
+    if(answered) return;
+    if(tries < 2){ banner('Still connecting… trying again.'); connect(tries + 1) }
+    else banner("Can't reach your list. Close this tab and open the pipeline again.");
+  }, 10000);
   sb.auth.getSession().then(({ data }) => {
+    if(answered) return; answered = true; clearTimeout(dog);
     if(!data.session){ showGate(''); return }
-    try{
-      const cached = JSON.parse(store.get('cache','null'));
-      if(Array.isArray(cached) && cached.length && store.get('meId','') === data.session.user.id){ leads = merge(cached); ready = true; render() }
-    }catch(e){}
+    if(store.get('meId','') && store.get('meId','') !== data.session.user.id){ leads = new Map(); ready = false; render() }
     loadMe().then(() => { if(ME) refresh(true) });
-  });
+  }).catch(() => { if(answered) return; answered = true; clearTimeout(dog); banner("Can't reach your list right now. Check your connection.") });
 }
 function merge(list){ return new Map(list.map(x => [x.id, x])) }
 const signedIn = () => !!ME;
