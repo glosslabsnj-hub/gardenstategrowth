@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>M&amp;C Lawn &amp; Tree Service (concept preview)</title>
+<meta name="description" content="Concept preview of a website for M&C Lawn & Tree Service, Hamilton Township NJ. Made by Garden State Growth.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1D3A2A; --pine:#0E1D15; --sawdust:#EEE5D3; --paper:#FFFFFF; --red:#C0392B; --red-ink:#9E2A1F; --bark:#6B4A2F;
+  --ink:#16201A; --muted:#55615A; --line:#D9D0BE; --leaf:#4E7A52;
+  --display:'Zilla Slab', Georgia, serif; --body:'Figtree', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body)}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(34px,5vw,52px)}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:10px;font:700 17px var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,transform .1s}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-ink)}
+.btn-line{border-color:currentColor;background:transparent}
+.btn-white{background:#fff;color:var(--green)}
+
+/* preview ribbon */
+.ribbon{background:var(--pine);color:#cfd8d1;font-size:13.5px;text-align:center;padding:8px 16px}
+.ribbon a{color:#fff;font-weight:600}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green)}
+.brand svg{width:40px;height:40px}
+.brand b{font:700 22px/1 var(--display)}
+.brand small{display:block;font:600 12px/1.2 var(--body);color:var(--muted);letter-spacing:.02em}
+.nav{margin-left:auto;display:flex;gap:26px;font-weight:600;font-size:15.5px}
+.nav a{text-decoration:none}
+.nav a:hover{color:var(--red)}
+.top .btn{min-height:44px;padding:0 16px;font-size:15.5px}
+.top .short{display:none}
+@media (max-width:860px){.nav{display:none}.top .btn{margin-left:auto}.top .num{display:none}.top .short{display:inline}.brand small{white-space:nowrap}}
+
+/* hero */
+.hero{background:var(--green);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:stretch;height:min(80vh,720px);min-height:560px}
+.hero-copy{padding:72px 48px 72px 0;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.hero h1{font-size:clamp(44px,6.6vw,84px);line-height:.98}
+.hero p.sub{font-size:19px;color:#d6e2d9;max-width:34em}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn-line{color:#fff}
+.proof{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;color:#cfe0d3;padding-top:6px;border-top:1px solid rgba(255,255,255,.18)}
+.proof span{display:flex;align-items:center;gap:8px;padding-top:12px}
+.proof b{color:#fff}
+.stars{color:#F2C14E;letter-spacing:1px}
+.hero-photo{position:relative;margin-right:calc(50% - 50vw);overflow:hidden}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.hero-photo figcaption{position:absolute;left:14px;bottom:14px;background:rgba(14,29,21,.78);color:#e6efe8;font-size:12.5px;padding:6px 10px;border-radius:6px}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;height:auto;min-height:0}
+  .hero-photo{order:-1;margin:0 -20px;height:58vh;max-height:460px}
+  .hero-copy{padding:30px 0 40px}
+}
+
+/* quote tool */
+.quote{background:var(--sawdust);padding:88px 0}
+.quote-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:36px}
+.quote-head p{font-size:18px;color:var(--muted);max-width:30em}
+@media (max-width:860px){.quote-head{grid-template-columns:1fr;gap:14px}}
+.tool{background:#fff;border-radius:18px;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(29,58,42,.45);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+@media (max-width:860px){.tool{grid-template-columns:1fr}}
+.stage{background:linear-gradient(#DCEBE0,#F3F7F1 70%);position:relative;min-height:380px;display:flex;align-items:flex-end;justify-content:center;padding:24px}
+.stage svg{width:100%;max-width:440px;height:auto;overflow:visible}
+#tree{transform-origin:330px 300px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tag{position:absolute;top:18px;left:18px;right:18px;display:flex;flex-wrap:wrap;gap:8px}
+.tag span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600;color:var(--green)}
+.tag span.warn{border-color:var(--red);color:var(--red)}
+.steps{padding:34px 36px;display:flex;flex-direction:column;gap:18px}
+@media (max-width:560px){.steps{padding:26px 20px}}
+.progress{display:flex;gap:6px}
+.progress i{height:5px;flex:1;border-radius:3px;background:var(--line)}
+.progress i.on{background:var(--green)}
+.step{display:none;flex-direction:column;gap:16px}
+.step.on{display:flex}
+.step h3{font-size:28px}
+.step .hint{color:var(--muted);font-size:15.5px;margin-top:-8px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choices.one{grid-template-columns:1fr}
+.choice{display:flex;flex-direction:column;gap:2px;text-align:left;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;font:600 16.5px var(--body);color:var(--ink);cursor:pointer;min-height:64px;justify-content:center}
+.choice small{font-weight:400;font-size:14px;color:var(--muted)}
+.choice:hover{border-color:var(--leaf)}
+.choice[aria-pressed="true"]{border-color:var(--green);background:#EEF4EF;box-shadow:inset 0 0 0 1px var(--green)}
+.choice.urgent{border-color:#E8B9B3;background:#FFF6F5}
+.choice.urgent[aria-pressed="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;cursor:pointer;color:var(--muted);font-size:15.5px}
+.drop b{display:block;color:var(--green);font-size:17px;margin-bottom:2px}
+.drop:hover{border-color:var(--leaf)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs img{width:76px;height:76px;object-fit:cover;border-radius:8px}
+.field{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+.field input{font:400 17px var(--body);padding:13px 14px;border:2px solid var(--line);border-radius:10px;min-height:50px}
+.field input:focus{border-color:var(--green);outline:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
+.nav-btns{display:flex;gap:10px;margin-top:4px}
+.nav-btns .btn{flex:1}
+.back{background:none;border:none;color:var(--muted);font:600 15px var(--body);cursor:pointer;padding:8px 0;align-self:flex-start}
+.done{background:#EEF4EF;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.done ul{margin:0;padding-left:20px}
+.fine{font-size:13.5px;color:var(--muted)}
+
+/* services */
+.services{padding:96px 0}
+.services header{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+.services header p{max-width:30em;color:var(--muted);font-size:18px}
+.sgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:18px}
+.svc{position:relative;border-radius:16px;overflow:hidden;min-height:300px;color:#fff;display:flex;align-items:flex-end;isolation:isolate}
+.svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.svc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,29,21,0) 35%,rgba(14,29,21,.88));z-index:-1}
+.svc .in{padding:22px;display:flex;flex-direction:column;gap:6px}
+.svc h3{font-size:30px}
+.svc p{color:#dfe8e1;font-size:15.5px;max-width:28em}
+.svc.big{grid-row:span 2;min-height:620px}
+.svc.big h3{font-size:42px}
+.svc.wide{grid-column:span 2}
+@media (max-width:860px){.sgrid{grid-template-columns:1fr}.svc.big{grid-row:auto;min-height:420px}.svc.wide{grid-column:auto}}
+
+/* storm */
+.storm{position:relative;color:#fff;padding:110px 0;isolation:isolate;overflow:hidden}
+.storm>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.storm::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,29,21,.95) 0,rgba(14,29,21,.86) 45%,rgba(14,29,21,.35));z-index:-1}
+.storm h2{max-width:13em}
+.storm .lead{font-size:19px;color:#d6e2d9;max-width:31em;margin:18px 0 28px}
+.storm .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.storm ol{list-style:none;counter-reset:s;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:980px}
+.storm li{counter-increment:s;border-top:2px solid rgba(255,255,255,.35);padding-top:14px;font-size:15.5px;color:#d6e2d9}
+.storm li::before{content:counter(s);display:block;font:700 30px/1 var(--display);color:#fff;margin-bottom:8px}
+.storm li b{display:block;color:#fff;font-size:16.5px}
+@media (max-width:860px){.storm ol{grid-template-columns:1fr 1fr}}
+
+/* equipment */
+.gear{padding:96px 0;background:#fff}
+.gear-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media (max-width:860px){.gear-grid{grid-template-columns:1fr;gap:28px}}
+.gear-photo{position:relative}
+.gear-photo img{border-radius:16px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gear-photo img+img{position:absolute;width:46%;right:-18px;bottom:-28px;border:6px solid #fff;aspect-ratio:1}
+@media (max-width:860px){.gear-photo img+img{right:8px}}
+.gear dl{margin:26px 0 0;display:grid;gap:18px}
+.gear dt{font:700 21px var(--display);color:var(--green)}
+.gear dd{margin:2px 0 0;color:var(--muted)}
+
+/* reviews + area */
+.trust{background:var(--sawdust);padding:96px 0}
+.trust-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
+@media (max-width:860px){.trust-grid{grid-template-columns:1fr}}
+.score{background:#fff;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.score .n{font:700 92px/1 var(--display);color:var(--green)}
+.score .stars{font-size:26px}
+.score .slot{border:2px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted);font-size:15px}
+.area h3{font-size:30px;margin-bottom:14px}
+.towns{display:flex;flex-wrap:wrap;gap:8px}
+.towns span{background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px;color:var(--green)}
+.creds{margin-top:28px;display:grid;gap:12px}
+.creds div{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+.creds svg{width:22px;height:22px;flex:none;color:var(--leaf);margin-top:2px}
+
+/* final cta + footer */
+.final{background:var(--red);color:#fff;padding:72px 0;text-align:center}
+.final h2{margin-bottom:14px}
+.final p{font-size:19px;color:#fbe3df;margin-bottom:26px}
+.final .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.final .btn-line{color:#fff}
+footer{background:var(--pine);color:#a9b8ad;font-size:14px;padding:44px 0 120px}
+footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:30px}
+footer b{color:#fff}
+footer a{color:#dfe8e1}
+@media (max-width:860px){footer .cols{grid-template-columns:1fr}}
+
+/* sticky mobile bar */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
+.dock .btn{flex:1;min-height:50px;padding:0 10px;font-size:16px}
+.dock .btn-line{color:var(--green)}
+@media (max-width:860px){.dock{display:flex}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Concept preview made for M&amp;C by Garden State Growth. Photos are stand-ins until we add yours. <a href="plan/">See the plan behind it</a></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="M&amp;C Lawn and Tree Service home">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fff" stroke="#1D3A2A" stroke-width="2"/><path d="M24 34v-9" stroke="#6B4A2F" stroke-width="3" stroke-linecap="round"/><path d="M24 34c-3 2-6 3-9 3M24 34c3 2 6 3 9 3M24 35v4" stroke="#6B4A2F" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="24" cy="17" r="7" fill="#4E7A52"/><circle cx="17.5" cy="21" r="5.5" fill="#4E7A52"/><circle cx="30.5" cy="21" r="5.5" fill="#4E7A52"/><circle cx="24" cy="23" r="5" fill="#3D6642"/></svg>
+      <span><b>M&amp;C</b><small>Lawn &amp; Tree Service</small></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#quote">Free quote</a><a href="#services">Services</a><a href="#storm">Storm help</a><a href="#reviews">Reviews</a>
+    </nav>
+    <a class="btn btn-red" href="tel:+16094248626"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="num">(609) 424-8626</span><span class="short">Call</span></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Big trees, tight yards, done right.</h1>
+      <p class="sub">A family-owned tree crew from Hamilton Township. Removals, trimming, stump grinding and storm cleanup across Mercer County, with our own crane and bucket truck on the big jobs.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="#quote">Get a quote from photos</a>
+        <a class="btn btn-line" href="sms:+16094248626">Text us a picture</a>
+      </div>
+      <div class="proof">
+        <span><i class="stars" aria-hidden="true">★★★★★</i><b>4.9</b> from 63 Google reviews</span>
+        <span>Registered NJ tree care business <b>NJTC 803410</b></span>
+        <span>Fully insured</span>
+      </div>
+    </div>
+    <figure class="hero-photo" style="margin-top:0;margin-bottom:0">
+      <img src="img/climber.jpg" alt="Arborist roped into a tall tree with a chainsaw" width="1100" height="1650" fetchpriority="high">
+      <figcaption>Stand-in photo. Your crew goes here.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="quote" id="quote" aria-labelledby="q-title">
+  <div class="wrap">
+    <div class="quote-head">
+      <h2 id="q-title">Tell us about the tree. Get a quote without waiting around.</h2>
+      <p>Answer four quick questions and add a couple of photos. We'll text you back with next steps, and we'll already know if it's a crane job before we pull up.</p>
+    </div>
+
+    <div class="tool">
+      <div class="stage" aria-hidden="true">
+        <div class="tag" id="tags"></div>
+        <svg viewBox="0 0 440 320">
+          <rect x="0" y="300" width="440" height="20" fill="#9BBF8F"/>
+          <!-- house -->
+          <g>
+            <rect x="40" y="200" width="150" height="100" fill="#F7F3EA" stroke="#1D3A2A" stroke-width="2.5"/>
+            <path d="M28 205 115 140 202 205" fill="#C9BCA3" stroke="#1D3A2A" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="98" y="245" width="34" height="55" fill="#6B4A2F"/>
+            <rect x="56" y="222" width="28" height="24" fill="#BFD6E0" stroke="#1D3A2A" stroke-width="2"/>
+            <rect x="148" y="222" width="28" height="24" fill="#BFD6E0" stroke="#1D3A2A" stroke-width="2"/>
+            <text x="115" y="320" text-anchor="middle" font-family="Figtree" font-size="0">house</text>
+          </g>
+          <!-- wires (shown when picked) -->
+          <g id="wires" opacity="0" style="transition:opacity .4s">
+            <path d="M0 120 Q220 150 440 112" stroke="#333" stroke-width="2" fill="none"/>
+            <rect x="404" y="100" width="7" height="200" fill="#7A6247"/>
+          </g>
+          <!-- fence -->
+          <g id="fence" opacity="0" style="transition:opacity .4s">
+            <path d="M232 300V272M252 300V272M272 300V272M292 300V272M312 300V272M352 300V272M372 300V272M392 300V272M232 282H400" stroke="#8C6E4E" stroke-width="4"/>
+          </g>
+          <!-- car -->
+          <g id="car" opacity="0" style="transition:opacity .4s">
+            <rect x="214" y="280" width="62" height="16" rx="5" fill="#C0392B"/><path d="M224 280l8-12h26l10 12" fill="#C0392B"/><circle cx="228" cy="298" r="6" fill="#222"/><circle cx="264" cy="298" r="6" fill="#222"/>
+          </g>
+          <!-- tree -->
+          <g id="tree">
+            <path d="M314 300c6-6 7-40 10-118h12c3 78 4 112 10 118z" fill="#6B4A2F"/>
+            <path d="M330 220l-26-26M330 205l30-30" stroke="#6B4A2F" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="330" cy="150" r="46" fill="#4E7A52"/><circle cx="296" cy="178" r="34" fill="#4E7A52"/><circle cx="366" cy="176" r="34" fill="#4E7A52"/><circle cx="330" cy="188" r="30" fill="#3D6642"/><circle cx="312" cy="128" r="22" fill="#5E8C61"/>
+          </g>
+          <g id="crane" opacity="0" style="transition:opacity .5s">
+            <rect x="380" y="276" width="60" height="22" rx="3" fill="#C0392B"/><path d="M410 276 L300 40" stroke="#C0392B" stroke-width="7" stroke-linecap="round"/><path d="M300 40v40" stroke="#333" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+
+      <form class="steps" id="qform" novalidate>
+        <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+
+        <div class="step on" data-step="1">
+          <h3>What do you need?</h3>
+          <div class="choices" role="group" aria-label="Job type">
+            <button type="button" class="choice" data-k="job" data-v="Remove a tree">Remove a tree<small>All or part of it</small></button>
+            <button type="button" class="choice" data-k="job" data-v="Trim or prune">Trim or prune<small>Overhang, deadwood, clearance</small></button>
+            <button type="button" class="choice" data-k="job" data-v="Grind a stump">Grind a stump<small>Below grade, chips cleaned up</small></button>
+            <button type="button" class="choice urgent" data-k="job" data-v="Storm damage">Tree down right now<small>On the house, car or driveway</small></button>
+          </div>
+        </div>
+
+        <div class="step" data-step="2">
+          <h3>How tall is it?</h3>
+          <p class="hint">Compare it to the house. Watch the tree.</p>
+          <div class="choices one" role="group" aria-label="Tree height">
+            <button type="button" class="choice" data-k="size" data-v="Shorter than the house" data-scale=".62">Shorter than the house<small>Roughly under 25 ft</small></button>
+            <button type="button" class="choice" data-k="size" data-v="About roof height" data-scale="1">About roof height<small>Roughly 25 to 45 ft</small></button>
+            <button type="button" class="choice" data-k="size" data-v="Taller than the house" data-scale="1.45">Taller than the house<small>Roughly 45 to 70 ft</small></button>
+            <button type="button" class="choice" data-k="size" data-v="Towers over everything" data-scale="1.85">Towers over everything<small>70 ft or more</small></button>
+          </div>
+        </div>
+
+        <div class="step" data-step="3">
+          <h3>What's close to it?</h3>
+          <p class="hint">Pick everything that applies.</p>
+          <div class="choices" role="group" aria-label="What is near the tree">
+            <button type="button" class="choice" data-k="near" data-v="House">The house</button>
+            <button type="button" class="choice" data-k="near" data-v="Power lines">Power lines</button>
+            <button type="button" class="choice" data-k="near" data-v="Fence">A fence</button>
+            <button type="button" class="choice" data-k="near" data-v="Driveway or cars">Driveway or cars</button>
+            <button type="button" class="choice" data-k="near" data-v="Open yard">Nothing, open yard</button>
+            <button type="button" class="choice" data-k="near" data-v="Backyard, no truck access">Backyard, hard to reach</button>
+          </div>
+          <div class="nav-btns"><button type="button" class="btn btn-red" data-next>Next</button></div>
+        </div>
+
+        <div class="step" data-step="4">
+          <h3>Add a photo or two</h3>
+          <p class="hint">One of the whole tree, one up close. Optional, but it speeds things up.</p>
+          <label class="drop" for="photos"><b>Choose photos</b>From your camera roll or take one now</label>
+          <input id="photos" type="file" accept="image/*" multiple hidden>
+          <div class="thumbs" id="thumbs"></div>
+          <div class="nav-btns"><button type="button" class="btn btn-red" data-next>Next</button></div>
+        </div>
+
+        <div class="step" data-step="5">
+          <h3>Where should we text you?</h3>
+          <div class="row2">
+            <label class="field" for="q-name">First name<input id="q-name" autocomplete="given-name" required></label>
+            <label class="field" for="q-phone">Mobile number<input id="q-phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+          </div>
+          <label class="field" for="q-town">Street and town<input id="q-town" autocomplete="street-address" placeholder="e.g. Yardville Rd, Hamilton"></label>
+          <button type="submit" class="btn btn-red">Send it to M&amp;C</button>
+          <p class="fine">We only text you about this job. Reply STOP anytime.</p>
+        </div>
+
+        <div class="step" data-step="6" aria-live="polite">
+          <h3 id="done-title">Got it.</h3>
+          <div class="done" id="done"></div>
+          <p class="fine">Preview: on the live site this lands on M&amp;C's phone as a text with your photos, and you get a confirmation text right away. Nothing was sent from this demo.</p>
+          <button type="button" class="btn btn-line" style="color:var(--green)" id="restart">Start another</button>
+        </div>
+
+        <button type="button" class="back" id="back" hidden>Back</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services" aria-labelledby="s-title">
+  <div class="wrap">
+    <header><h2 id="s-title">What we do</h2><p>Every job ends the same way: wood hauled, chips raked, lawn left cleaner than we found it.</p></header>
+    <div class="sgrid">
+      <article class="svc big"><img src="img/climb.jpg" alt="Climber in a red helmet working high in a tree" loading="lazy">
+        <div class="in"><h3>Tree removal</h3><p>Dead, leaning or just in the wrong spot. We take it down in sections when there's a house underneath, and use the crane when it's too big to climb safely.</p></div></article>
+      <article class="svc"><img src="img/prune.jpg" alt="Arborist trimming leafy branches" loading="lazy">
+        <div class="in"><h3>Trimming and pruning</h3><p>Branches off the roof, the wires and the neighbor's yard.</p></div></article>
+      <article class="svc"><img src="img/stump.jpg" alt="Stump grinder working on a fenced-off stump" loading="lazy">
+        <div class="in"><h3>Stump grinding</h3><p>Ground below the grass line so you can mow or plant over it.</p></div></article>
+      <article class="svc wide"><img src="img/storm2.jpg" alt="House under a blue tarp with a fallen tree in the yard" loading="lazy">
+        <div class="in"><h3>Storm cleanup, any hour</h3><p>Tree on the roof, across the driveway or hanging on a limb. We answer day and night.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="storm" id="storm" aria-labelledby="st-title">
+  <img src="img/storm2.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 id="st-title">Tree came down in the storm? Call or text, day or night.</h2>
+    <p class="lead">Send a photo and your address. We'll tell you how fast we can get there and what it'll take.</p>
+    <div class="ctas">
+      <a class="btn btn-red" href="tel:+16094248626">Call (609) 424-8626</a>
+      <a class="btn btn-white" href="sms:+16094248626">Text a photo</a>
+    </div>
+    <ol>
+      <li><b>You send a photo</b>Call or text, any hour.</li>
+      <li><b>We make it safe</b>Off the roof, out of the driveway.</li>
+      <li><b>We clear it</b>Cut, chip, haul, rake.</li>
+      <li><b>You get the paperwork</b>Photos and an itemized invoice for your records.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="gear" aria-labelledby="g-title">
+  <div class="wrap gear-grid">
+    <div class="gear-photo">
+      <img src="img/bucket.jpg" alt="Bucket truck lifting a worker into roadside trees" loading="lazy">
+      <img src="img/stump2.jpg" alt="Yellow stump grinder on a trailer" loading="lazy">
+    </div>
+    <div>
+      <h2 id="g-title">Our own equipment, on every job</h2>
+      <p style="margin-top:16px;color:var(--muted);font-size:18px">No waiting on a rental. The right machine shows up with the crew.</p>
+      <dl>
+        <div><dt>Crane truck</dt><dd>Lifts big sections up and over the house instead of dropping them in your yard.</dd></div>
+        <div><dt>Bucket truck</dt><dd>Fast, clean trimming and removals near roofs and street trees.</dd></div>
+        <div><dt>Chipper and dump truck</dt><dd>Brush is chipped on site and hauled away the same day.</dd></div>
+        <div><dt>Stump grinder</dt><dd>Stumps gone below grade in one visit.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="trust" id="reviews" aria-labelledby="r-title">
+  <div class="wrap trust-grid">
+    <div class="score">
+      <h2 id="r-title" style="font-size:30px">What neighbors say on Google</h2>
+      <div style="display:flex;align-items:baseline;gap:16px"><span class="n">4.9</span><span><i class="stars" aria-hidden="true">★★★★★</i><br>63 reviews</span></div>
+      <div class="slot">Preview: your newest Google reviews show here automatically, word for word.</div>
+      <a class="btn btn-line" style="color:var(--green);align-self:flex-start" href="https://www.google.com/search?q=M%26C+Lawn+and+Tree+Service+LLC+Hamilton+NJ" target="_blank" rel="noopener">Read the reviews on Google</a>
+    </div>
+    <div class="area">
+      <h3>Where we work</h3>
+      <div class="towns"><span>Hamilton</span><span>Hamilton Square</span><span>Mercerville</span><span>Yardville</span><span>Robbinsville</span><span>Bordentown</span><span>Ewing</span><span>Lawrence</span><span>Trenton</span><span>West Windsor</span><span>Princeton</span><span>Allentown</span></div>
+      <div class="creds">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Family-owned and operated</b> in Hamilton Township</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Registered with the NJ Board of Tree Experts, <b>NJTC 803410</b></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>NJ Home Improvement Contractor <b>#13VH07104400</b></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Fully insured</b>, certificate on request</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Got a tree on your mind?</h2>
+    <p>Free estimates across Mercer County. Send a photo and we'll take it from there.</p>
+    <div class="ctas"><a class="btn btn-white" href="#quote">Get a quote from photos</a><a class="btn btn-line" href="tel:+16094248626">Call (609) 424-8626</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div><b>M&amp;C Lawn &amp; Tree Service LLC</b><br>Hamilton Township, Mercer County, NJ<br>Open 24 hours for storm calls<br><a href="tel:+16094248626">(609) 424-8626</a> · <a href="tel:+18562781485">(856) 278-1485</a></div>
+    <div><b>Follow the work</b><br><a href="https://www.instagram.com/mctreeservicenj/" target="_blank" rel="noopener">Instagram @mctreeservicenj</a><br>Facebook: M&amp;C Lawn and Tree Service</div>
+    <div><b>About this page</b><br>Concept preview by Garden State Growth Co., not M&amp;C's live website. Wording is a draft for M&amp;C to approve. Stand-in photos from Wikimedia Commons: Theblaynster, TreeMinion15 (CC BY-SA 4.0); Wikideas1, Daderot (CC0); Michael Rivera (CC BY-SA 4.0); Oregon DOT (CC BY 2.0).</div>
+  </div>
+</footer>
+
+<div class="dock" aria-label="Quick contact">
+  <a class="btn btn-red" href="tel:+16094248626">Call</a>
+  <a class="btn btn-line" href="sms:+16094248626">Text</a>
+  <a class="btn btn-line" href="#quote">Quote</a>
+</div>
+
+<script>
+(function(){
+  var form = document.getElementById('qform'), steps = [].slice.call(form.querySelectorAll('.step')),
+      bars = [].slice.call(form.querySelectorAll('.progress i')), back = document.getElementById('back'),
+      tree = document.getElementById('tree'), tags = document.getElementById('tags'),
+      st = {job:'', size:'', near:[], photos:0}, cur = 1, hist = [];
+  var show = function(n, push){
+    if(push !== false && cur !== n) hist.push(cur);
+    cur = n;
+    steps.forEach(function(s){ s.classList.toggle('on', +s.dataset.step === n) });
+    bars.forEach(function(b, i){ b.classList.toggle('on', i < Math.min(n, 5)) });
+    back.hidden = n === 1 || n === 6;
+    var h = form.querySelector('.step.on h3'); if(h && push !== false){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}) }
+  };
+  var paint = function(){
+    var t = [];
+    if(st.job) t.push('<span class="'+(st.job === 'Storm damage' ? 'warn' : '')+'">'+st.job+'</span>');
+    if(st.size) t.push('<span>'+st.size+'</span>');
+    st.near.forEach(function(x){ t.push('<span class="'+(x === 'Power lines' || x === 'House' ? 'warn' : '')+'">'+x+'</span>') });
+    tags.innerHTML = t.join('');
+    ['wires','fence','car'].forEach(function(id){
+      var on = (id === 'wires' && st.near.indexOf('Power lines') > -1) || (id === 'fence' && st.near.indexOf('Fence') > -1) || (id === 'car' && st.near.indexOf('Driveway or cars') > -1);
+      document.getElementById(id).setAttribute('opacity', on ? 1 : 0);
+    });
+    var big = /Taller|Towers/.test(st.size), tight = st.near.indexOf('House') > -1 || st.near.indexOf('Backyard, no truck access') > -1 || st.near.indexOf('Power lines') > -1;
+    document.getElementById('crane').setAttribute('opacity', big && tight ? 1 : 0);
+  };
+  form.addEventListener('click', function(e){
+    var c = e.target.closest('.choice');
+    if(c){
+      var k = c.dataset.k, v = c.dataset.v;
+      if(k === 'near'){
+        var i = st.near.indexOf(v);
+        if(v === 'Open yard'){ st.near = i > -1 ? [] : ['Open yard'] }
+        else { st.near = st.near.filter(function(x){ return x !== 'Open yard' }); if(i > -1) st.near.splice(st.near.indexOf(v), 1); else st.near.push(v) }
+        form.querySelectorAll('[data-k="near"]').forEach(function(b){ b.setAttribute('aria-pressed', st.near.indexOf(b.dataset.v) > -1) });
+        paint(); return;
+      }
+      st[k] = v;
+      form.querySelectorAll('[data-k="'+k+'"]').forEach(function(b){ b.setAttribute('aria-pressed', b === c) });
+      if(k === 'size') tree.style.transform = 'scale(' + c.dataset.scale + ')';
+      paint();
+      if(k === 'job') setTimeout(function(){ show(v === 'Storm damage' ? 4 : 2) }, 180);
+      if(k === 'size') setTimeout(function(){ show(3) }, 520);
+      return;
+    }
+    if(e.target.matches('[data-next]')){ show(cur + 1) }
+  });
+  back.addEventListener('click', function(){ if(hist.length) show(hist.pop(), false) });
+  document.getElementById('photos').addEventListener('change', function(e){
+    var box = document.getElementById('thumbs'); box.innerHTML = '';
+    var files = [].slice.call(e.target.files || []).slice(0, 6); st.photos = files.length;
+    files.forEach(function(f){ var img = new Image(); img.alt = 'Your photo'; img.src = URL.createObjectURL(f); box.appendChild(img) });
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('q-name'), phone = document.getElementById('q-phone');
+    if(!name.value.trim()){ name.focus(); return }
+    if(phone.value.replace(/\D/g,'').length < 10){ phone.focus(); phone.setCustomValidity('Enter a 10-digit mobile number'); phone.reportValidity(); return }
+    phone.setCustomValidity('');
+    var crane = /Taller|Towers/.test(st.size) && (st.near.indexOf('House') > -1 || st.near.indexOf('Power lines') > -1 || st.near.indexOf('Backyard, no truck access') > -1);
+    var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c] }) };
+    document.getElementById('done-title').textContent = 'Thanks, ' + name.value.trim().split(' ')[0] + '. Here’s what we got.';
+    var li = ['<li>' + esc(st.job || 'Tree work') + '</li>'];
+    if(st.size) li.push('<li>' + esc(st.size) + '</li>');
+    if(st.near.length) li.push('<li>Near: ' + esc(st.near.join(', ')) + '</li>');
+    li.push('<li>' + (st.photos ? st.photos + ' photo' + (st.photos > 1 ? 's' : '') : 'No photos yet: we may ask for one') + '</li>');
+    var next = st.job === 'Storm damage' ? 'Storm calls go to the front of the line. Expect a call back fast, day or night.' : 'We text you back to set up a free estimate.';
+    if(crane) next += ' This one sounds like a crane job, and we have one.';
+    if(st.near.indexOf('Power lines') > -1) next += ' If it touches the lines, we coordinate with the utility first.';
+    document.getElementById('done').innerHTML = '<ul>' + li.join('') + '</ul><p><b>What happens next:</b> ' + next + '</p>';
+    show(6);
+  });
+  document.getElementById('restart').addEventListener('click', function(){
+    st = {job:'', size:'', near:[], photos:0}; hist = []; form.reset(); document.getElementById('thumbs').innerHTML = '';
+    form.querySelectorAll('.choice').forEach(function(b){ b.setAttribute('aria-pressed', false) });
+    tree.style.transform = ''; paint(); show(1, false);
+  });
+})();
+</script>
+</body>
+</html>

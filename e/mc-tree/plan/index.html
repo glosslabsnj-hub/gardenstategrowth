@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>M&amp;C plan (Garden State Growth)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1D3A2A;--pine:#0E1D15;--sawdust:#EEE5D3;--red:#C0392B;--ink:#16201A;--muted:#55615A;--line:#D9D0BE;--leaf:#4E7A52;--display:'Zilla Slab',Georgia,serif;--body:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 var(--body)}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.6vw,40px);margin-bottom:14px}
+h3{font-size:22px}
+p{margin:0 0 12px}
+header.hero{background:var(--green);color:#fff;padding:56px 0 48px}
+.hero .kicker{color:#cfe0d3;font-size:15px;margin-bottom:14px}
+.hero h1{font-size:clamp(38px,6vw,58px);margin-bottom:16px}
+.hero p{color:#d6e2d9;font-size:19px;max-width:34em}
+.hero .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none}
+.btn.red{background:var(--red);color:#fff}
+.btn.line{border:2px solid #fff;color:#fff}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section.tint{background:var(--sawdust);border-bottom:0}
+.lead{font-size:18.5px;color:var(--muted)}
+.finding{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 10px}
+@media (max-width:620px){.finding{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.card .tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.tag.bad{background:#FBE7E4;color:var(--red)}
+.tag.good{background:#E6F0E7;color:var(--green)}
+.url{font:600 15px var(--body);background:#F3F4F6;border-radius:8px;padding:8px 10px;margin:6px 0 10px;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--muted)}
+.check{display:grid;gap:10px;margin-top:8px}
+.check div{display:flex;gap:12px}
+.check i{font-style:normal;font-weight:800;width:22px;flex:none;color:var(--leaf)}
+.check i.x{color:var(--red)}
+.piece{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.piece:first-of-type{border-top:0}
+.piece svg{width:44px;height:44px;color:var(--green)}
+.piece p{color:var(--muted);margin:6px 0 0}
+.piece .why{margin-top:8px;font-size:15.5px;color:var(--ink)}
+.sms{background:#F4F5F7;border-radius:16px;padding:16px;display:grid;gap:8px;max-width:440px;margin-top:10px}
+.bub{max-width:85%;padding:10px 13px;border-radius:16px;font-size:15.5px;line-height:1.4}
+.bub.me{background:var(--green);color:#fff;justify-self:end;border-bottom-right-radius:4px}
+.bub.them{background:#fff;border:1px solid #E2E4E8;border-bottom-left-radius:4px}
+.math{display:grid;gap:10px;margin-top:10px}
+.math label{font-weight:600;font-size:15.5px}
+.math input{font:400 18px var(--body);padding:12px 14px;border:2px solid var(--line);border-radius:10px}
+.math input:focus{border-color:var(--green);outline:none}
+.out{background:var(--green);color:#fff;border-radius:14px;padding:18px;font-size:17px;margin-top:6px}
+.out b{font:700 32px/1.1 var(--display);display:block}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+@media (max-width:700px){.opts{grid-template-columns:1fr}}
+.opt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.opt.rec{border:2px solid var(--green)}
+.opt .price{font:700 34px/1 var(--display);color:var(--green)}
+.opt .mo{font-size:15px;color:var(--muted)}
+.opt ul{margin:6px 0 0;padding-left:18px;font-size:15px;color:var(--muted)}
+.steps{margin:14px 0 0;padding-left:22px;display:grid;gap:8px}
+.cta{background:var(--red);color:#fff;text-align:center;padding:52px 0}
+.cta h2{margin-bottom:10px}
+.cta p{color:#fbe3df}
+footer{background:var(--pine);color:#a9b8ad;font-size:13.5px;padding:28px 0}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Prepared for the M&amp;C Lawn &amp; Tree family by Jack, Garden State Growth Co.</div>
+    <h1>More of the right jobs, fewer wasted trips.</h1>
+    <p>You already do the hard part: big trees, tight yards, storm calls at 2 AM, and a 4.9 on Google to show for it. This is what a real website and a few simple systems would add on top.</p>
+    <div class="btns"><a class="btn red" href="../">Open the website preview</a><a class="btn line" href="#price">Jump to price</a></div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>What a homeowner finds today</h2>
+    <p class="lead">I searched for M&amp;C the way a customer would on November 30, 2026.</p>
+    <div class="finding">
+      <div class="card"><span class="tag bad">Needs a fix</span><h3>Your web address</h3>
+        <div class="url">mctreeservicenj.com</div>
+        <p>It's a parked GoDaddy page. It sends visitors to an ad page about "finding NJ service providers," which can mean other companies' ads.</p>
+        <p class="note">Tap "Website" on your Google listing to see where it goes for you.</p></div>
+      <div class="card"><span class="tag bad">Needs a fix</span><h3>A Google web search</h3>
+        <div class="url">"M&amp;C Lawn and Tree Service" Hamilton NJ</div>
+        <p>Your name and both truck numbers came back with no site of your own. Bigger outfits filled the results instead.</p>
+        <p class="note">Your Google Maps listing does show up, and it's strong.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <h2>What's already working</h2>
+    <div class="check">
+      <div><i>✓</i><span><b>4.9 stars from 63 Google reviews.</b> That's the hardest thing to build, and you have it.</span></div>
+      <div><i>✓</i><span><b>183 Instagram posts of real jobs.</b> Plenty of photos and video to fill a website.</span></div>
+      <div><i>✓</i><span><b>Your own crane and bucket truck.</b> Most small crews can't take the jobs you can.</span></div>
+      <div><i>✓</i><span><b>Open 24 hours, and texting turned on</b> on your Google listing.</span></div>
+      <div><i>✓</i><span><b>Licensed and registered</b> (NJTC 803410, HIC #13VH07104400), which homeowners and insurers look for.</span></div>
+      <div><i class="x">✕</i><span><b>No website of your own,</b> so the 63 reviews and 183 posts never get in front of people who don't already follow you.</span></div>
+      <div><i class="x">✕</i><span><b>Every estimate means a drive,</b> even for the ones that were never going to book.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The system, piece by piece</h2>
+    <p class="lead">Built around how a tree crew actually works. Nothing here asks you to sit at a computer.</p>
+
+    <div class="piece">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>
+      <div><h3>A real website on your own address</h3><p>The preview you just saw, with your photos and videos, your license numbers and your reviews. Your Google "Website" button goes there instead of a parked page.</p>
+      <p class="why">Why it pays: people who find you on Google Maps check the site before they call. Right now that click goes to someone else.</p></div>
+    </div>
+
+    <div class="piece">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l2-3h4l2 3"/></svg>
+      <div><h3>Quotes from photos</h3><p>Homeowners send the job type, how tall the tree is, what's near it, and two photos. It lands on your phone as one text, before anyone drives out.</p>
+      <p class="why">Why it pays: you skip the trips that were never going to book, and you show up knowing whether it's a crane job.</p></div>
+    </div>
+
+    <div class="piece">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+      <div><h3>A storm line that sorts itself</h3><p>When the phones blow up after a storm, every caller you can't get to gets a text back in a minute asking for a photo and their address. You see the tree-on-the-house jobs first.</p>
+      <p class="why">Why it pays: storm work is the best-paying work you do, and it goes to whoever answers first.</p></div>
+    </div>
+
+    <div class="piece">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <div><h3>Estimate follow-up</h3><p>Homeowners usually get two or three tree quotes. Every quote you give gets a friendly text from you two days later and again a week later, until it's a yes or a no.</p>
+      <div class="sms" aria-label="Example follow-up text">
+        <div class="bub me">Hi Linda, it's M&amp;C. Just checking on the quote for the oak by your garage. We can lift it out with the crane so nothing touches the roof. Want us to pencil you in?</div>
+        <div class="bub them">Yes, what does next week look like?</div>
+      </div>
+      <p class="note" style="margin-top:8px">Example only. You approve every message before anything goes out.</p></div>
+    </div>
+
+    <div class="piece">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>
+      <div><h3>Neighbors and reviews</h3><p>When the crane is on a street, every neighbor is watching. Your crew leaves a door hanger with a code that opens the photo quote. After each job, the customer gets a text asking for a Google review.</p>
+      <p class="why">Why it pays: one job turns into the next one on the same street, and 63 reviews keep climbing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <h2>Run your own numbers</h2>
+    <p class="lead">More money and more time, using numbers you pick.</p>
+    <div class="math">
+      <label for="job">Your average job, in dollars</label>
+      <input id="job" type="number" inputmode="numeric" placeholder="e.g. 1500">
+      <label for="extra">Extra jobs a month this could bring (be conservative)</label>
+      <input id="extra" type="number" inputmode="decimal" placeholder="e.g. 2">
+      <label for="trips">Estimate trips a week you could skip with photo quotes</label>
+      <input id="trips" type="number" inputmode="decimal" placeholder="e.g. 3">
+      <div class="out" id="out">Fill in the boxes.</div>
+    </div>
+    <p class="note" style="margin-top:12px">Your numbers, your call. Nobody can promise you a number of jobs. I build it, run it, and send you a one-page report every month showing what it did.</p>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <h2>Three ways to start</h2>
+    <p class="lead">Fixed price, written plan, and a launch date before anything starts. You own everything I build.</p>
+    <div class="opts">
+      <div class="opt"><span class="note">Easiest start</span><span class="price">$1,500</span><span class="mo">one time, 30-day pilot</span>
+        <ul><li>The website on your own address</li><li>Quotes from photos</li><li>Google listing pointed at it</li></ul>
+        <p class="note">Counts toward the full setup if you keep going.</p></div>
+      <div class="opt rec"><span class="note">Recommended</span><span class="price">$3,500</span><span class="mo">setup + $750 a month</span>
+        <ul><li>Everything in the pilot</li><li>Storm line</li><li>Estimate follow-up</li><li>Review requests</li><li>Door hangers and monthly report</li></ul>
+        <p class="note">Or $1,750 now and $1,750 at launch.</p></div>
+      <div class="opt"><span class="note">Full build</span><span class="price">Custom</span><span class="mo">from $7,500</span>
+        <ul><li>Everything above</li><li>Scheduling and crew calendar</li><li>Invoices and deposits by text</li><li>Hooked into the tools you use</li></ul></div>
+    </div>
+    <ol class="steps">
+      <li><b>15-minute call.</b> How jobs come in now, and what a typical job is worth.</li>
+      <li><b>Written plan</b> with the price and launch date. Nothing starts until you say yes.</li>
+      <li><b>Core system live within 14 days</b> of approving the plan, or your first month is free.</li>
+      <li><b>Three-month minimum,</b> then month to month with 30 days' notice. Monthly starts at launch.</li>
+    </ol>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <h2>Want it live before spring?</h2>
+    <p>Text Jack and pick a time for a 15-minute call. Bring three photos you're proud of.</p>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap">Prepared by Jack, Garden State Growth Co., New Jersey. Search checks done November 30, 2026; results can change. The website preview is a mock-up with stand-in photos, not a live site, and the text messages are examples.</div></footer>
+
+<script>
+(function(){
+  var j=document.getElementById('job'),e=document.getElementById('extra'),t=document.getElementById('trips'),o=document.getElementById('out');
+  var f=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+  var d=function(){
+    var a=+j.value||0,b=+e.value||0,c=+t.value||0,parts=[];
+    if(a&&b) parts.push('<b>'+f(a*b*12)+' a year</b>'+f(a*b)+' more a month from '+b+' extra job'+(b===1?'':'s')+'.');
+    if(c) parts.push('<b>About '+Math.round(c*52)+' hours back a year</b>if each skipped trip saves an hour of driving and talking.');
+    o.innerHTML=parts.length?parts.join('<br><br>'):'Fill in the boxes.';
+  };
+  [j,e,t].forEach(function(x){x.addEventListener('input',d)});
+})();
+</script>
+</body>
+</html>
