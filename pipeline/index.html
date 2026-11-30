@@ -275,6 +275,37 @@ details.in > div{display:grid;gap:8px;padding-bottom:8px}
 .tile.on .sub{border-left-color:rgba(0,0,0,.08)}
 .sec-anchor{scroll-margin-top:110px}
 .sheet-in > *{min-width:0;max-width:100%}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+.hero .meta{font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hero .askn{font-family:var(--f-display);font-size:26px;font-weight:800;line-height:1.05}
+.hero .askn small{display:block;font-family:var(--f-body);font-size:13px;font-weight:500;color:var(--muted);margin-top:3px}
+.hero .why1{font-size:14px;background:var(--st-won-bg);border-radius:10px;padding:8px 10px}
+.hero .why1 b{color:var(--st-won)}
+.dial{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
+.dial .num{font-size:20px;font-weight:750;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all}
+.dial .lab{font-size:12px;color:var(--muted)}
+.kf2{margin:0;padding-left:18px;display:grid;gap:3px;font-size:14px}
+.chiprow{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5em,1fr));gap:6px}
+.lc{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.lc.on{background:var(--st-won-bg);border-color:transparent}
+.lc button{border:0;background:none;color:var(--ink)}
+.lc .add{flex:1;text-align:left;padding:8px 10px;font-size:13.5px;font-weight:650;min-height:44px}
+.lc .add em{font-style:normal;color:var(--st-won);font-weight:700}
+.lc .sub{width:40px;font-size:17px;font-weight:700;color:var(--muted);border-left:1px solid rgba(0,0,0,.08)}
+details.sec{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 14px}
+details.sec > summary{min-height:52px;display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;font-weight:700;font-size:16px}
+details.sec > summary::-webkit-details-marker{display:none}
+details.sec > summary span{margin-left:auto;font-size:13px;font-weight:500;color:var(--muted);text-align:right}
+details.sec > summary::after{content:"+";font-size:20px;color:var(--muted);font-weight:500}
+details.sec[open] > summary::after{content:"–"}
+details.sec > .body{display:grid;gap:10px;padding-bottom:14px}
+details.sec #pricing{border:0;padding:0;background:none}
+.tl{display:grid;gap:10px}
+.tl .day{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tl ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px}
+.tl li{display:flex;gap:8px;font-size:14px;align-items:baseline}
+.tl li i{flex:none;font-style:normal;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;background:var(--sunk);color:var(--muted)}
+.tl li i.c{background:var(--st-won-bg);color:var(--st-won)}
 .sheet-in{grid-template-columns:minmax(0,1fr)}
 .calc{display:grid;gap:10px}
 .calc label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
@@ -694,7 +725,7 @@ function nextAction(L){
     case 'lost':
       return {title:'Not interested', how:"Leave it. Don't message again.", script:''};
     default:
-      return {title:'Make first contact', how: L.ownerPath && L.ownerPath.best ? L.ownerPath.best : channel(L), script: L.message || ''};
+      return {title:'Make first contact: call, text or DM', how: '', script: ''};
   }
 }
 function followLabel(L){
@@ -836,8 +867,7 @@ function actionsHTML(L){
       <label class="f" for="w-mo">Monthly ($)<input type="number" inputmode="numeric" id="w-mo" value="${esc(L.dealMonthly || p.mo)}"></label></div>
       <button class="btn primary" data-act="won-save">${ic('check')} Save the deposit</button></div>`;
   switch(L.status){
-    case 'messaged': return `<div class="btns stack"><button class="btn primary" data-act="follow">${ic('send')} ${followLabel(L)}</button>
-        <div class="btns two"><button class="btn" data-act="replied">${ic('reply')} They replied</button>${lost}</div></div>`;
+    case 'messaged': return `<div class="btns two"><button class="btn primary" data-act="replied">${ic('reply')} They replied</button>${lost}</div>`;
     case 'replied': return `<div class="btns stack"><button class="btn primary" data-act="form-call">${ic('calendar-days')} Book the call</button>${lost}</div>${callForm}`;
     case 'call': return `<div class="btns stack"><button class="btn primary" data-act="form-won">${ic('check')} Deposit paid</button>
         <div class="btns two"><button class="btn" data-act="proposal">I sent the proposal</button><button class="btn" data-act="form-call">Move the call</button></div>${lost}</div>${callForm}${wonForm}`;
@@ -846,78 +876,115 @@ function actionsHTML(L){
     case 'won': return `<div class="btns"><button class="btn" data-act="form-won">Edit amounts</button></div>${wonForm}`;
     case 'quiet': return `<div class="btns two"><button class="btn primary" data-act="replied">${ic('reply')} They replied</button><button class="btn" data-act="restart">Start over</button></div>`;
     case 'lost': return `<div class="btns"><button class="btn" data-act="restart">Reopen</button></div>`;
-    default: return `<div class="btns stack"><button class="btn primary" data-act="sent">${ic('send')} I sent it</button>${lost}</div>`;
+    default: return `<div class="why">Tap what you did under "Log it" above. Your follow-up date is set for you.</div><div class="btns">${lost}</div>`;
   }
+}
+const SEC_OPEN = {};
+function secHTML(key, title, sub, body, dflt){
+  const open = key in SEC_OPEN ? SEC_OPEN[key] : !!dflt;
+  return `<details class="sec" data-sec="${key}" ${open ? 'open' : ''}><summary>${esc(title)}${sub ? `<span>${esc(sub)}</span>` : ''}</summary><div class="body">${body}</div></details>`;
+}
+document.addEventListener('toggle', e => { const d = e.target; if(d && d.dataset && d.dataset.sec) SEC_OPEN[d.dataset.sec] = d.open }, true);
+function timelineHTML(L){
+  const log = (L.log||[]).slice().reverse();
+  if(!log.length) return '<p class="muted" style="margin:0">Nothing yet.</p>';
+  const days = [];
+  for(const x of log){ const d = x.d || ''; let g = days.find(y => y.d === d); if(!g){ g = {d, items:[]}; days.push(g) } g.items.push(x) }
+  return `<div class="tl">${days.map(g => `<div><div class="day">${esc(g.d ? fmtD(g.d) : 'Earlier')}</div><ul>${g.items.map(x => { const c = x.k === 'first' || x.k === 'touch'; return `<li><i class="${c ? 'c' : ''}">${c ? 'Contact' : 'Update'}</i><span>${esc(x.t)}</span></li>` }).join('')}</ul></div>`).join('')}</div>`;
 }
 function renderDetail(scrollTop){
   const L = leads.get(openId), el = $('#detail');
   if(!L){ closeDetail(); return }
   const a = document.activeElement;
-  if(!scrollTop && a && el.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return; // don't wipe what they're typing
+  if(!scrollTop && a && el.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
   const st = ST[L.status] || ST.new, n = NICHE[L.niche] || {l:'',c:''}, na = nextAction(L);
   const pos = el.scrollTop;
-  const log = (L.log||[]).slice().reverse();
   const g = L.greet || '', ownerKnown = L.owner && !/not public|not named|unknown|name not|ask for the owner|^owner\b/i.test(L.owner);
-  const ph = (L.phones && L.phones.length) ? L.phones : (digits(L.phone).length >= 10 ? [{n:L.phone, tel:digits(L.phone).slice(-10), text:'maybe'}] : []);
-  const lr = L.learned || {};
-  const keyFacts = [...(L.facts||[])].slice(0,3);
+  const phones = (L.phones && L.phones.length) ? L.phones : (digits(L.phone).length >= 10 ? [{n:L.phone, tel:digits(L.phone).slice(-10), text:'maybe'}] : []);
+  const p0 = phones[0], lr = L.learned || {}, op = L.ownerPath || {}, c = L.channels || {};
+  const norm = s => String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const sigN = norm(L.signal);
+  const facts = (L.facts||[]).map(f => { const s = String(f).replace(/^Research:\s*/,''); return s.charAt(0).toUpperCase() + s.slice(1) }).filter(f => { const fn = norm(f); return !(sigN && (fn.includes(sigN.slice(0,40)) || sigN.includes(fn.slice(0,40)))) }).slice(0,3);
+  const contacts = (L.log||[]).filter(x => x.k === 'first' || x.k === 'touch').length;
+  const tel = p => String(p.tel).slice(-10);
+  const links = [];
+  if(safeUrl(L.facebook)) links.push(`<a class="btn sm" href="${esc(safeUrl(L.facebook))}" target="_blank" rel="noopener">${ic('facebook')} Facebook</a>`);
+  else if(safeUrl(L.fbSearch)) links.push(`<a class="btn sm" href="${esc(safeUrl(L.fbSearch))}" target="_blank" rel="noopener">${ic('search')} Find on Facebook</a>`);
+  if(safeUrl(L.instagram)) links.push(`<a class="btn sm" href="${esc(safeUrl(L.instagram))}" target="_blank" rel="noopener">${ic('instagram')} Instagram</a>`);
+  if(safeUrl(L.website)) links.push(`<a class="btn sm" href="${esc(safeUrl(L.website))}" target="_blank" rel="noopener">${ic('globe')} Website</a>`);
+  if(safeUrl(L.reviewsUrl)) links.push(`<a class="btn sm" href="${esc(safeUrl(L.reviewsUrl))}" target="_blank" rel="noopener">${ic('external-link')} Reviews</a>`);
+  const plan = (L.plan||[]).filter(s => !/^Check before|^If no reply/i.test(s.h));
+  const planBody = plan.length ? plan.map((s,i) => `<details class="in" ${i < 2 ? 'open' : ''}><summary>${esc(s.h.replace(/\s*\(.*?\)\s*$/,''))}</summary><div>${(s.items||[]).map(item).join('')}</div></details>`).join('') : '<p class="muted" style="margin:0">Use the six questions in the Playbook.</p>';
+  const msgs = [];
+  if(L.message) msgs.push(['Text', 'm-text', L.message]);
+  if(L.msgFb) msgs.push(['Facebook / Instagram DM', 'm-fb', L.msgFb]);
+  if(L.emailBody) msgs.push([`Email${L.email ? ' to ' + L.email : ''}`, 'm-email', (L.emailSubject ? 'Subject: ' + L.emailSubject + '\n\n' : '') + L.emailBody]);
   el.innerHTML = `<div class="sheet-in">
     <div class="sheet-bar"><button class="btn quiet sm" data-act="close" aria-label="Back">${ic('chevron-left')} Back</button><h2 id="d-title">${esc(L.business)}</h2><span class="pill st-${st.c}">${st.l}</span></div>
-    <nav class="jump" aria-label="Jump to"><a href="#sec-call">Call</a><a href="#sec-log">Log</a><a href="#sec-script">Script</a><a href="#sec-notes">Notes</a><a href="#sec-next">Next step</a><a href="#sec-msg">Messages</a><a href="#pricing">Price</a><a href="#sec-research">Research</a><a href="#sec-history">History</a></nav>
-    <div class="who">
-      <div class="sub"><i class="dot ${n.c}"></i><span>${esc(L.trade || n.l)}${L.town ? ' · ' + esc(L.town) : ''}</span>${L.grade ? `<span class="pri p-${esc(L.grade)}" style="min-width:auto;height:22px;font-size:11px;border-radius:6px">Fit ${esc(L.grade)} ${esc(L.score)}</span>` : ''}${L.priority === 'Warm' ? '<span class="pri p-Warm" style="min-width:auto;height:22px;font-size:11px;border-radius:6px">WARM</span>' : ''}</div>
-      <h1>${esc(L.business)}</h1>
+
+    <div class="hero">
+      <div class="meta"><i class="dot ${n.c}"></i><span>${esc(L.trade || n.l)}${L.town ? ' · ' + esc(L.town) : ''}</span>${L.priority === 'Warm' ? '<span class="pri p-Warm" style="min-width:auto;height:20px;font-size:11px;border-radius:6px">WARM</span>' : L.grade ? `<span class="pri p-${esc(L.grade)}" style="min-width:auto;height:20px;font-size:11px;border-radius:6px">Fit ${esc(L.grade)}</span>` : ''}</div>
+      <div class="askn">${esc(ownerKnown ? 'Ask for ' + (g || ownerShort(L)) : 'Ask for the owner')}<small>${esc(ownerKnown ? (norm(L.owner) === norm(g) ? '' : L.owner) : 'Name unknown. Ask "Who\'s the owner there?" and write it in Notes.')}${lr.gatekeeper ? ' · Front desk: ' + esc(lr.gatekeeper) : ''}${lr.bestTime ? ' · Best time: ' + esc(lr.bestTime) : ''}</small></div>
+      ${p0 ? `<div class="dial"><div><div class="num">${esc(p0.n)}</div><div class="lab">${esc(TXL[p0.text] || '')}${p0.label ? ' · ' + esc(p0.label) : ''}</div></div><a class="btn primary" href="tel:+1${esc(tel(p0))}">${ic('phone')} Call</a>${p0.text !== 'no' ? `<a class="btn" href="sms:+1${esc(tel(p0))}">Text</a>` : '<span></span>'}</div>` : `<div class="muted" style="font-size:14px">No phone yet. ${esc(op.best || 'Use the links below.')}</div>`}
+      ${L.signal ? `<div class="why1"><b>Why now:</b> ${esc(L.signal)}</div>` : ''}
+      ${facts.length ? `<ul class="kf2">${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
     </div>
-    ${L.signal ? `<div class="signal"><b>Why now:</b> ${esc(L.signal)}</div>` : ''}
+
     ${L.draft && !autoDraft(L) ? `<div class="card claude"><div class="eyebrow">From Claude</div><div class="script" id="d-draft" style="background:var(--surface)">${esc(L.draft)}</div>
       <div class="btns two"><button class="btn" data-copy-el="d-draft">${ic('copy')} Copy</button><button class="btn quiet" data-act="clear-draft">Clear</button></div></div>` : ''}
-    <div class="card callcard sec-anchor" id="sec-call">
-      <div><div class="eyebrow">Ask for</div><div class="ask">${esc(ownerKnown ? (g || ownerShort(L)) : 'The owner')}<small>${esc(ownerKnown ? L.owner : 'Name not known yet: ask "Who\'s the owner there?" and save it in Notes.')}</small></div></div>
-      ${lr.gatekeeper || lr.bestTime ? `<div class="why">${lr.gatekeeper ? 'Front desk: <b style="color:var(--ink)">' + esc(lr.gatekeeper) + '</b>' : ''}${lr.gatekeeper && lr.bestTime ? ' · ' : ''}${lr.bestTime ? 'Best time: <b style="color:var(--ink)">' + esc(lr.bestTime) + '</b>' : ''}</div>` : ''}
-      ${L.ownerPath && L.ownerPath.best ? `<div><div class="eyebrow">Best way in</div><div style="font-size:14px">${esc(L.ownerPath.best)}</div></div>` : ''}
-      ${keyFacts.length ? `<div><div class="eyebrow">Know before you dial</div><ul class="kf">${keyFacts.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
-      ${(L.leak||[]).length ? `<div class="why"><b style="color:var(--ink)">Likely money leak:</b> ${L.leak.map(esc).join(' ')}</div>` : ''}
+
+    <div class="card" id="sec-log"><h3>Log it <span class="why" style="font-weight:500">${contacts ? contacts + (contacts === 1 ? ' contact so far' : ' contacts so far') : 'tap what you did'}</span></h3>
+      <div class="chiprow">${CH.map(([k,l]) => { const d = c[k]; const on = d && d.n; return `<div class="lc ${on ? 'on' : ''}"><button class="add" data-ch="${k}">${esc(l)}${on ? ` <em>×${d.n}</em>` : ''}</button>${on ? `<button class="sub" data-chsub="${k}" aria-label="Take back one ${esc(l)}">−</button>` : ''}</div>` }).join('')}</div>
+      <label class="f" for="t-notes">Notes<textarea id="t-notes" style="min-height:96px" placeholder="Who you spoke to, what they said, their pain in their own words">${esc(L.notes || '')}</textarea></label>
     </div>
-    ${reachHTML(L)}
-    ${outreachHTML(L)}
-    <div class="sec-anchor" id="sec-script">${planHTML(L) || '<div class="card"><h3>Call game plan</h3><p class="muted" style="margin:0">Comes with research. Use the six questions in the Playbook.</p></div>'}</div>
-    ${pathHTML(L)}
-    <div class="card sec-anchor" id="sec-notes"><h3>Notes from this call</h3>
-      <label class="f" for="t-notes">What they said, who you spoke to, their pain in their words<textarea id="t-notes" style="min-height:120px" placeholder="e.g. Spoke to Maria at the front desk. Owner Mike is in Tuesday after 4. Quotes go quiet, no follow-up.">${esc(L.notes || '')}</textarea></label>
-      <div class="why">Saves when you tap outside the box.</div>
-    </div>
-    <div class="card next sec-anchor" id="sec-next">
-      <div><div class="eyebrow">Do next${L.nextDate && ACTIVE.has(L.status) ? ' · ' + esc(dueLabel(L.nextDate)) : ''}</div><h3 style="margin-top:4px">${esc(na.title)}</h3></div>
-      ${na.how ? `<div class="muted" style="font-size:14px">${esc(na.how)}</div>` : ''}
-      ${na.script ? `<div class="script" id="d-script">${esc(na.script)}</div><button class="btn" data-copy-el="d-script">${ic('copy')} Copy message</button>` : ''}
+
+    <div class="card next" id="sec-next">
+      <div><div class="eyebrow">Next${L.nextDate && ACTIVE.has(L.status) ? ' · ' + esc(dueLabel(L.nextDate)) : ''}</div><h3 style="margin-top:4px">${esc(L.nextStep || (L.status === 'messaged' ? 'No reply yet. Follow up ' + (L.nextDate ? dueLabel(L.nextDate).toLowerCase() : 'soon') + ' with a different channel.' : na.title))}</h3></div>
       ${actionsHTML(L)}
+      <details class="in" data-sec="edit-next" ${SEC_OPEN['edit-next'] ? 'open' : ''}><summary>Change stage, date or next step</summary><div>
       <div class="grid2">
         <label class="f" for="t-status">Stage<select id="t-status">${ST_ORDER.map(k => `<option value="${k}" ${k === L.status ? 'selected' : ''}>${ST[k].l}</option>`).join('')}</select></label>
-        <label class="f" for="t-next">Next follow-up<input type="date" id="t-next" value="${esc(L.nextDate || '')}"></label>
+        <label class="f" for="t-next">Follow up on<input type="date" id="t-next" value="${esc(L.nextDate || '')}"></label>
       </div>
       <label class="f" for="t-step">Next step<input id="t-step" value="${esc(L.nextStep || '')}" placeholder="e.g. Call Mike Tuesday after 4"></label>
+      </div></details>
       ${L.status === 'won' ? `<div class="muted">Deal: <b style="color:var(--ink)">${money(L.dealUpfront)}</b> upfront + <b style="color:var(--ink)">${money(L.dealMonthly)}</b>/mo</div>` : ''}
     </div>
-    <div class="sec-anchor" id="sec-msg">${messagesHTML(L)}</div>
-    <div class="card sec-anchor" id="pricing"></div>
-    <div class="card sec-anchor" id="sec-research"><h3>Research</h3><dl class="kv">
-      ${L.ownerNote ? `<div><dt>About the owner</dt><dd>${esc(L.ownerNote)}</dd></div>` : ''}
-      ${(L.facts||[]).length ? `<div><dt>Everything we found</dt><dd><ul class="rules">${L.facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul></dd></div>` : ''}
-      ${L.broken ? `<div><dt>What's broken</dt><dd>${esc(L.broken)}</dd></div>` : ''}
-      ${L.angle ? `<div><dt>Your angle</dt><dd>${esc(L.angle)}</dd></div>` : ''}
+
+    ${secHTML('script', 'Call script', 'opener, questions, pitch', planBody, L.status === 'new' || L.status === 'call' || L.status === 'replied')}
+    ${secHTML('log', 'Call log', contacts ? contacts + ' contacts' : 'nothing yet', timelineHTML(L), false)}
+    ${msgs.length ? secHTML('msgs', 'Messages to send', 'text, DM, email', msgs.map(([h,id,txt]) => `<div style="display:grid;gap:6px"><div class="eyebrow">${esc(h)}</div><div class="script" id="${id}">${esc(txt)}</div><button class="btn sm" data-copy-el="${id}">${ic('copy')} Copy</button></div>`).join('') + `<div class="why">Texts: business numbers only, by hand, Mon–Thu 10 AM–4 PM.</div>
+      <label class="f" for="rp-in">They replied? Paste it<textarea id="rp-in" placeholder="What they said"></textarea></label><div class="btns two"><button class="btn primary" data-act="write-reply">Draft reply in Claude</button><button class="btn" data-act="save-reply">Save to notes</button></div>`, false) : ''}
+    ${secHTML('contact', 'All contact info', [phones.length > 1 ? phones.length + ' phones' : '', L.email ? 'email' : '', links.length ? 'socials' : ''].filter(Boolean).join(' · ') || 'none', `
+      ${phones.map(p => `<div class="dial"><div><div class="num" style="font-size:17px">${esc(p.n)}</div><div class="lab">${esc([TXL[p.text], p.label].filter(Boolean).join(' · '))}</div></div><a class="btn sm primary" href="tel:+1${esc(tel(p))}">Call</a><button class="btn sm" data-copy-text="${esc(p.n)}">Copy</button></div>`).join('')}
+      ${L.email ? `<div class="line">${ic('mail')}<span class="val">${esc(L.email)}</span><a class="btn sm" href="mailto:${esc(L.email)}">Email</a><button class="btn sm" data-copy-text="${esc(L.email)}">Copy</button></div>` : ''}
+      ${L.address ? `<div class="why">${esc(L.address)}${safeUrl(L.mapsUrl) ? ` · <a href="${esc(safeUrl(L.mapsUrl))}" target="_blank" rel="noopener">Map</a>` : ''}</div>` : ''}
+      ${links.length ? `<div class="btns">${links.join('')}</div>` : ''}
+      ${L.needsResearch ? '<div class="gap">Research pending. Tell Claude "research new leads".</div>' : ''}`, false)}
+    ${op.best || (op.routes||[]).length || (op.gatekeeper||[]).length ? secHTML('owner', "Can't reach the owner?", 'front desk script', `
+      ${op.best ? `<div style="font-size:14px"><b>Best way in:</b> ${esc(op.best)}</div>` : ''}
+      ${(op.routes||[]).length ? `<ol class="routes">${op.routes.map(r => `<li>${esc(r).replace(/(https:\/\/[^\s)]+)/, '<a href="$1" target="_blank" rel="noopener">open</a>')}</li>`).join('')}</ol>` : ''}
+      ${op.when ? `<div class="why">${esc(op.when)}</div>` : ''}
+      ${(op.gatekeeper||[]).length ? `<div class="eyebrow">At the front desk</div>${op.gatekeeper.map(item).join('')}` : ''}
+      <div class="grid2">
+        <label class="f" for="lr-g">Front desk name<input id="lr-g" value="${esc(lr.gatekeeper||'')}" placeholder="e.g. Maria"></label>
+        <label class="f" for="lr-t">Best time for the owner<input id="lr-t" value="${esc(lr.bestTime||'')}" placeholder="e.g. Tue after 4"></label>
+        <label class="f" for="lr-e">Owner's direct email<input id="lr-e" value="${esc(lr.ownerEmail||'')}" inputmode="email"></label>
+        <label class="f" for="lr-p">Owner's direct line<input id="lr-p" value="${esc(lr.ownerPhone||'')}" inputmode="tel"></label>
+      </div>`, false) : ''}
+    ${secHTML('price', 'Price this deal', L.quote ? 'saved: ' + money(L.quote.setup) + ' + ' + money(L.quote.mo) + '/mo' : '3 options', '<div id="pricing"></div>', false)}
+    ${secHTML('research', 'Everything we found', (L.facts||[]).length ? (L.facts||[]).length + ' notes' : '', `<dl class="kv">
+      ${L.ownerNote ? `<div><dt>About them</dt><dd>${esc(L.ownerNote)}</dd></div>` : ''}
+      ${(L.facts||[]).length ? `<div><dt>Research</dt><dd><ul class="rules">${L.facts.map(f => `<li>${esc(String(f).replace(/^Research:\s*/,''))}</li>`).join('')}</ul></dd></div>` : ''}
+      ${(L.leak||[]).length ? `<div><dt>Likely money leak (confirm on the call)</dt><dd>${L.leak.map(esc).join(' ')}</dd></div>` : ''}
+      ${L.angle ? `<div><dt>Angle</dt><dd>${esc(L.angle)}</dd></div>` : ''}
       ${L.pkg ? `<div><dt>Package</dt><dd>${esc(L.pkg)}</dd></div>` : ''}
-      ${(L.scoreWhy||[]).length ? `<div><dt>Why this fit score</dt><dd><ul class="rules">${L.scoreWhy.map(w => `<li>${esc(w)}</li>`).join('')}</ul></dd></div>` : ''}
-      ${L.source ? `<div><dt>Where this lead came from</dt><dd>${safeUrl(L.source) ? `<a href="${esc(safeUrl(L.source))}" target="_blank" rel="noopener">${esc(safeUrl(L.source).replace(/^https:\/\/(www\.)?/,'').slice(0,60))}</a>` : esc(L.source)}</dd></div>` : ''}
-      ${L.researchedAt ? `<div><dt>Researched</dt><dd>${esc(L.researchedAt)}</dd></div>` : ''}
-    </dl></div>
-    <div class="card" id="reply-card">
-      <h3>${ic('message-square-text')} They replied? Get your answer</h3>
-      <label class="f" for="rp-in">Paste what they said<textarea id="rp-in" placeholder="e.g. Sure, send it over. What does this cost?"></textarea></label>
-      <div class="btns two"><button class="btn primary" data-act="write-reply">Draft it in Claude</button><button class="btn" data-act="save-reply">Save to notes</button></div>
-    </div>
-    <div class="card sec-anchor" id="sec-history"><h3>History</h3>${log.length ? `<ul class="log">${log.map(x => `<li><time>${esc(shortD(x.d))}</time><span>${esc(x.t)}</span></li>`).join('')}</ul>` : '<p class="muted" style="margin:0">Nothing yet.</p>'}</div>
-    ${ME && ME.role === 'admin' ? `<div class="card"><h3>Belongs to</h3><label class="f" for="d-rep">Whose list this business is on<select id="d-rep">${[{id:OWNER,name:'Jack'}, ...TEAM].map(u => `<option value="${esc(u.id)}" ${(L.rep || OWNER) === u.id ? 'selected' : ''}>${esc(u.name)}</option>`).join('')}</select></label></div>` : ''}
-    <div class="btns" id="del-row"><button class="btn danger sm" data-act="del-ask">${ic('trash-2')} Remove this business</button></div>
+      ${(L.scoreWhy||[]).length ? `<div><dt>Fit score ${esc(L.grade || '')} ${esc(L.score || '')}</dt><dd><ul class="rules">${L.scoreWhy.map(w => `<li>${esc(w)}</li>`).join('')}</ul></dd></div>` : ''}
+      ${L.source ? `<div><dt>Source</dt><dd>${esc(L.source)}</dd></div>` : ''}
+    </dl>`, false)}
+    ${secHTML('more', 'Settings', '', `
+      ${ME && ME.role === 'admin' ? `<label class="f" for="d-rep">Whose list this is on<select id="d-rep">${[{id:OWNER,name:'Jack'}, ...TEAM].map(u => `<option value="${esc(u.id)}" ${(L.rep || OWNER) === u.id ? 'selected' : ''}>${esc(u.name)}</option>`).join('')}</select></label>` : ''}
+      <div class="btns" id="del-row"><button class="btn danger sm" data-act="del-ask">${ic('trash-2')} Remove this business</button></div>`, false)}
   </div>`;
   el.scrollTop = scrollTop ? 0 : pos;
   renderPricing(L);
@@ -1139,7 +1206,7 @@ function markChannel(k){
   lastUndo = {id:L.id, k, ts:Date.now(), before:{channels:L.channels||{}, status:L.status, touches:L.touches||0, nextDate:L.nextDate||'', lastContact:L.lastContact||'', log:L.log||[]}};
   const patch = {channels:c, lastContact:d};
   if(L.status === 'new'){ Object.assign(patch, {status:'messaged', touches:1, nextDate:addDays(3), log:withLog(L, CHL[k] + ' (first contact)', 'first')}) }
-  else Object.assign(patch, {touches:(L.touches||0) + 1, log:withLog(L, CHL[k], 'touch')});
+  else { Object.assign(patch, {touches:(L.touches||0) + 1, log:withLog(L, CHL[k], 'touch')}); if(L.status === 'messaged') patch.nextDate = addDays(4) }
   save(L.id, patch);
   toast(L.status === 'new' ? `${CHL[k]} logged. Follow up in 3 days.` : `${CHL[k]} logged.`);
 }
@@ -1315,7 +1382,7 @@ function renderPricing(L){
     const extra = MODS.filter(d => (d[4] === 'all' || d[4] === L.niche) && !st.sel.some(x => x.k === d[0]) && ['winback','ai','gbp','booking','crm'].includes(d[0])).slice(0,2);
     const prem = priceOf([...st.sel, ...extra.map(d => ({k:d[0], q:1}))], st.cx, st.loc, st.spend);
     const gain = (Number(st.job)||0) * (Number(st.jobs)||0), yr1 = p.setup + 12*p.mo, mult = yr1 ? gain*12/yr1 : 0;
-    box.innerHTML = `<h3>Price this deal <span class="why" style="font-weight:500">custom, $1,000 to $50,000</span></h3>
+    box.innerHTML = `<div class="why">Custom, $1,000 to $50,000. Tick what they need.</div>
       <div class="grid2">
         <label class="f" for="pq-cx">How complex is their setup?<select id="pq-cx">${Object.entries(CX).map(([k,v]) => `<option value="${k}" ${st.cx === k ? 'selected' : ''}>${v[2]}</option>`).join('')}</select></label>
         <label class="f" for="pq-loc">Locations<input id="pq-loc" type="number" inputmode="numeric" min="1" max="9" value="${esc(st.loc)}"></label>
