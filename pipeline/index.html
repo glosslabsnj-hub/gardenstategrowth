@@ -497,8 +497,8 @@ If not: "No problem. What's the best way to reach them, email or Instagram?"</di
       </div></details>
       <details class="pb"><summary>More leads, and how Claude works this list with you</summary><div>
         <ul class="rules">
-          <li><b>Get more leads</b> (Leads tab): pick the kind, the area and how many. Claude finds businesses with a real reason to buy now, researches each one fully and adds them to your list. Requests are picked up every morning.</li>
-          <li>When your fresh list drops under 10, the app tells you and Claude tops it up.</li>
+          <li><b>Get more leads</b> (Leads tab): pick the kind, the area and how many. Claude finds businesses with a real reason to buy now, researches each one fully and adds them to your list. After you send a request, tell Claude "find leads".</li>
+          <li>When your fresh list drops under 10, the app tells you. Request more before you run out.</li>
           <li><b>Add a business</b> yourself any time. It shows "Research pending" until Claude fills it in.</li>
           <li>A business can only be on one person's list. If someone already has it, the app won't let you add it.</li>
           <li>Claude sees everything you tap. When someone replies, tap "They replied", paste what they said, and tap "Draft it in Claude".</li>
@@ -559,7 +559,7 @@ If not: "No problem. What's the best way to reach them, email or Instagram?"</di
       <label class="f" for="m-area">Where<input id="m-area" value="New Jersey" autocomplete="off"></label>
       <label class="f" for="m-notes">Anything else (optional)<textarea id="m-notes" placeholder="e.g. only ones hiring office help, or within 30 minutes of Trenton"></textarea></label>
       <button class="btn primary" type="submit">Request these leads</button>
-      <div class="why">Requests are picked up every morning before 6 AM. Need them now? Tell Claude "find leads".</div>
+      <div class="why">After you send this, tell Claude "find leads". Claude sees your request, researches each business and adds them here.</div>
     </form>
     <div class="card"><h3>Your requests</h3><div id="req-list"><p class="muted" style="margin:0">None yet.</p></div></div>
   </div>
@@ -1095,7 +1095,7 @@ function reachHTML(L){
   if(!L.email) miss.push('email');
   if(!safeUrl(L.facebook)) miss.push('Facebook page');
   if(!safeUrl(L.instagram)) miss.push('Instagram');
-  if(L.needsResearch) h += `<div class="gap">Research pending. Claude fills in the owner, phones, socials, path to the owner, messages and call plan on the next research run (every morning), or right away if you tell Claude "research new leads".</div>`;
+  if(L.needsResearch) h += `<div class="gap">Research pending. Claude fills in the owner, phones, socials, path to the owner, messages and call plan when you tell Claude "research new leads".</div>`;
   else if(miss.length) h += `<div class="gap">Still missing: ${miss.join(', ')}. Ask for it on the call and save it under Path to the owner.</div>`;
   return `<div class="card"><h3>Reach them</h3>${h}${links.length ? `<div class="btns">${links.join('')}</div>` : ''}</div>`;
 }
@@ -1228,9 +1228,9 @@ function renderLow(){
   const open = REQS.filter(r => r.status === 'open' && r.requested_by === ME.id);
   const pend = all().filter(L => L.needsResearch && mine(L)).length;
   let h = '';
-  if(open.length) h += `<div class="banner">Lead request in: ${esc(open.map(reqLabel).join('; '))}. Claude adds them on the next morning run.</div>`;
+  if(open.length) h += `<div class="banner">Lead request in: ${esc(open.map(reqLabel).join('; '))}. Tell Claude "find leads" to fill it.</div>`;
   else if(ready && fresh < 10) h += `<div class="banner" style="display:grid;gap:8px"><span>Only <b>${fresh}</b> fresh ${fresh === 1 ? 'business' : 'businesses'} left on your list.</span><button class="btn primary" data-act="more-open">Get more leads</button></div>`;
-  if(pend) h += `<div class="banner">${pend} ${pend === 1 ? 'business is' : 'businesses are'} waiting for research.</div>`;
+  if(pend) h += `<div class="banner">${pend} ${pend === 1 ? 'business is' : 'businesses are'} waiting for research. Tell Claude "research new leads".</div>`;
   el.innerHTML = h;
 }
 /* pricing */
@@ -1383,7 +1383,7 @@ $('#moreform').addEventListener('submit', async e => {
   const { error } = await sb.from('lead_requests').insert({kind:v('kind'), trade:v('trade').slice(0,80), area:(v('area') || 'New Jersey').slice(0,80), count:Number(v('count')) || 10, notes:v('notes').slice(0,500)});
   if(error){ toast('Could not send the request. Try again.'); return }
   $('#m-trade').value = ''; $('#m-notes').value = '';
-  toast('Requested. Claude researches and adds them.'); loadReqs();
+  toast('Requested. Now tell Claude "find leads".'); loadReqs();
 });
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){
